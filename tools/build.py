@@ -98,12 +98,14 @@ def cover_of(s):
 
 
 def method_block():
-    """Collapsible Methodology from content/methodology.md, shown under the course intro."""
-    path = CONTENT / "methodology.md"
-    if not path.exists():
-        return ""
-    return (f'<details class="method" id="methodology"><summary class="mono">Methodology</summary>'
-            f'<div class="method-body">{md(path.read_text("utf-8"))}</div></details>')
+    """Collapsible Course philosophy and Methodology (content/philosophy.md, content/methodology.md), under the course intro."""
+    out = []
+    for name, anchor, label in [("philosophy.md", "philosophy", "Course philosophy"), ("methodology.md", "methodology", "Methodology")]:
+        path = CONTENT / name
+        if path.exists():
+            out.append(f'<details class="method" id="{anchor}"><summary class="mono">{label}</summary>'
+                       f'<div class="method-body">{md(path.read_text("utf-8"))}</div></details>')
+    return "".join(out)
 
 
 def compare_section():

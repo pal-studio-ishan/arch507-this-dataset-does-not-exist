@@ -38,6 +38,8 @@ code { font: 0.88em var(--mono); background: var(--panel); border: 1px solid var
 .prose li { margin: 6px 0; }
 .prose strong { color: var(--text); font-weight: 600; }
 .method { margin-top: 32px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.method + .method { margin-top: 0; border-top: 0; }
+.method-body a { color: var(--accent); }
 .method summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 16px 0; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text); }
 .method summary::-webkit-details-marker { display: none; }
 .method summary::after { content: "+"; font-size: 18px; color: var(--muted); }
