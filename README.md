@@ -4,6 +4,8 @@ Student LoRA projects from **ARCH 507 — Generative AI: Thinking and Designing 
 
 Each student found something FLUX.1 [dev] couldn't make, built and captioned a small dataset for it, trained a LoRA, and made a series of images. The site has one page per project: what they tested, what they built, what they found, their final images, their LoRAs and their dataset.
 
+The [Exercises](https://pal-studio-ishan.github.io/arch507-this-dataset-does-not-exist/exercises/) page collects the four exercises that came before the final project (parti diagrams, TXT2IMG grids, ControlNet and form transfer), each with a title page, and the same boards as one PDF.
+
 **Site:** https://pal-studio-ishan.github.io/arch507-this-dataset-does-not-exist/ · **LoRAs:** [Hugging Face collection](https://huggingface.co/collections/pal-studio/arch-507-this-dataset-does-not-exist-6b01774374191f228f0122bd)
 
 ## How the repo is organised
@@ -16,8 +18,10 @@ assets/<name>/<dataset>/       small dataset thumbnails, plus <dataset>-captions
 data/assets.json               list of images, written by tools/prepare_assets.py
 data/downloads.json            LoRA download links (Hugging Face), once uploaded
 tools/prepare_assets.py        copies and resizes images from the course Dropbox
-tools/build.py                 turns content/ into index.html and students/<name>/index.html
-index.html, students/          the built site, served by GitHub Pages
+tools/build.py                 turns content/ into index.html, students/<name>/index.html and exercises/index.html
+tools/build_exercises.py       combines the exercise boards into assets/exercises/ARCH507_Exercises.pdf + page images
+index.html, students/,         the built site, served by GitHub Pages
+  exercises/
 site.css, site.js              styles, image viewer, copy-prompt button
 ```
 

@@ -4,8 +4,9 @@
   content/students/<slug>.md     one file per student (front matter + markdown)
   data/assets.json               written by tools/prepare_assets.py
   data/downloads.json            optional: {"<lora file name>": "<download url>"}
+  data/exercises.json            optional: written by tools/build_exercises.py
 
-Writes index.html and students/<slug>/index.html. Run:  python -I tools/build.py
+Writes index.html, students/<slug>/index.html and exercises/index.html. Run:  python -I tools/build.py
 """
 import html, json, re
 from pathlib import Path
@@ -16,6 +17,8 @@ CONTENT = ROOT / "content"
 ASSETS = json.loads((ROOT / "data" / "assets.json").read_text("utf-8"))
 DL_PATH = ROOT / "data" / "downloads.json"
 DOWNLOADS = json.loads(DL_PATH.read_text("utf-8")) if DL_PATH.exists() else {}
+EX_PATH = ROOT / "data" / "exercises.json"
+EXERCISES = json.loads(EX_PATH.read_text("utf-8")) if EX_PATH.exists() else None
 MD = markdown.Markdown(extensions=["sane_lists"])
 E = html.escape
 
@@ -146,6 +149,99 @@ def compare_section():
 </section>"""
 
 
+def ex_img(pg, prefix, alt, sizes=None):
+    """One exercise page as a lightbox link: pages/NNN_t.jpg (520 px) opens pages/NNN.jpg (1800 px)."""
+    n, w, h = f'{pg["n"]:03d}', pg["w"], pg["h"]
+    k = 520 / max(w, h)
+    src = f"{prefix}assets/exercises/pages/{n}"
+    srcset = f' srcset="{src}_t.jpg {round(w * k)}w, {src}.jpg {w}w" sizes="{sizes}"' if sizes else ""
+    return (f'<a class="g-item" href="{src}.jpg"><img src="{src}_t.jpg"{srcset} alt="{E(alt)}" loading="lazy" '
+            f'width="{round(w * k)}" height="{round(h * k)}"></a>')
+
+
+def ex_sections():
+    """The four exercise sections with their title page and page range."""
+    pages, secs = EXERCISES["pages"], EXERCISES["sections"][1:]
+    out = []
+    for i, s in enumerate(secs):
+        end = secs[i + 1]["start"] - 1 if i + 1 < len(secs) else len(pages)
+        title = next(p for p in pages if p["section"] == s["key"] and p["kind"] == "title")
+        out.append(dict(s, end=end, title_page=title))
+    return out
+
+
+def exercises_home():
+    """Short Exercises section on the home page, above Projects."""
+    if not EXERCISES:
+        return ""
+    cover = EXERCISES["sections"][0]
+    cards = "".join(f"""<a class="card" href="exercises/#{s['key']}">
+  <div class="card-img"><img src="assets/exercises/pages/{s['start']:03d}_t.jpg" srcset="assets/exercises/pages/{s['start']:03d}_t.jpg 365w, assets/exercises/pages/{s['start']:03d}.jpg 1264w" sizes="(max-width: 560px) 100vw, 300px" alt="Title page: {E(s['title'])}" loading="lazy"></div>
+  <div class="card-meta"><span class="mono small muted">Exercise {s['num']:02d}</span><span class="chip">{s['end'] - s['start']} pages</span></div>
+  <h3>{E(s['title'])}</h3>
+  <p class="muted">{E(s['question'])}</p>
+</a>""" for s in ex_sections())
+    return f"""<section class="wrap ex-home" id="exercises">
+  <h2 class="section-label mono">Exercises</h2>
+  <div class="prose"><p>{E(cover['desc'])} <a href="exercises/">See every board</a> or <a href="{EXERCISES['pdf']}">download them as one PDF</a> ({len(EXERCISES['pages'])} pages, {EXERCISES['pdf_mb']} MB).</p></div>
+  <div class="ex-cards">{cards}</div>
+</section>"""
+
+
+def build_exercises(course, students):
+    """exercises/index.html: every board from the four exercises, grouped by exercise, then by student."""
+    ex, pre = EXERCISES, "../"
+    pages, cover = ex["pages"], ex["sections"][0]
+    has_page = {s["slug"] for s in students}
+    by = {}
+    for pg in pages:
+        by.setdefault((pg["section"], pg["slug"]), []).append(pg)
+    secs = ex_sections()
+    nav = "".join(f'<a href="#{s["key"]}">{s["num"]:02d} {E(s["title"])}</a>' for s in secs)
+    blocks = []
+    for s in secs:
+        rows = []
+        for e in s["entries"]:
+            boards = by.get((s["key"], e["slug"]), [])
+            who = f'<a href="{pre}students/{e["slug"]}/">{E(e["name"])}</a>' if e["slug"] in has_page else E(e["name"])
+            info = (E(e["term"]) + " · " if e.get("term") else "") + f'{len(boards)} board{"s" if len(boards) != 1 else ""} · PDF p. {e["page"]}'
+            thumbs = "".join(ex_img(b, pre, f'{e["name"]}, {s["title"]}, board {j}') for j, b in enumerate(boards, 1))
+            rows.append(f'<div class="ex-row"><div class="ex-who"><span class="ex-name">{who}</span>'
+                        f'<span class="mono small muted">{info}</span></div><div class="ex-boards">{thumbs}</div></div>')
+        blocks.append(f"""<section class="wrap ex-sec lb-group" id="{s['key']}">
+  <h2 class="section-label mono">Exercise {s['num']:02d} · {E(s['title'])}</h2>
+  <div class="ex-head">
+    {ex_img(s['title_page'], pre, 'Title page: ' + s['title'], '(max-width: 900px) 240px, 240px')}
+    <div class="prose"><p class="ex-q">{E(s['question'])}</p><p>{E(s['desc'])}</p>
+    <p class="mono small muted">{len(s['entries'])} students · PDF pages {s['start']}–{s['end']}</p></div>
+  </div>
+  <div class="ex-rows">{''.join(rows)}</div>
+</section>""")
+    first = next(p for p in pages if p["kind"] == "title" and p["section"] == "cover")
+    return head(f"Exercises — ARCH 507", cover["desc"], pre) + f"""
+<header class="top wrap">
+  <a class="mono small" href="{pre}">← All projects</a>
+  <span class="mono small muted">ARCH 507 · {E(course['term'])}</span>
+</header>
+<section class="p-hero wrap">
+  <p class="mono small muted">{E(course['course'])}</p>
+  <h1>{E(cover['title'])}</h1>
+  <p class="lede">{E(cover['question'])}</p>
+</section>
+<section class="intro wrap">
+  <div class="prose">
+    <p>{E(cover['desc'])}</p>
+    <p>Each exercise below opens with its title page, then every student's boards in full. Click a board to enlarge it. The same boards, with a cover and contents, are in one PDF.</p>
+    <p class="ex-dl"><a class="btn" href="{pre}{ex['pdf']}" download>Download the PDF</a><span class="mono small muted">{len(pages)} pages · {ex['pdf_mb']} MB</span></p>
+    <p class="muted small">{E(ex['note'])}</p>
+    <nav class="ex-nav mono small">{nav}</nav>
+  </div>
+  <aside class="ex-cover lb-group">{ex_img(first, pre, 'Cover: Exercises', '280px')}</aside>
+</section>
+{''.join(blocks)}
+""" + foot(course, pre)
+
+
 def build_index(course, course_body, students):
     n_lora = sum(len(s["lora"]) for s in students)
     cards = []
@@ -174,6 +270,7 @@ def build_index(course, course_body, students):
     <div><dt>Base model</dt><dd>FLUX.1 [dev]</dd></div>
   </dl>
 </section>
+{exercises_home()}
 <section class="wrap">
   <h2 class="section-label mono">Projects</h2>
   <div class="grid">{''.join(cards)}</div>
@@ -291,7 +388,10 @@ def main():
         d = ROOT / "students" / s["slug"]
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(build_student(course, s, students[i - 1], students[(i + 1) % len(students)]), "utf-8")
-    print(f"built index + {len(students)} student pages")
+    if EXERCISES:
+        (ROOT / "exercises").mkdir(exist_ok=True)
+        (ROOT / "exercises" / "index.html").write_text(build_exercises(course, students), "utf-8")
+    print(f"built index + {len(students)} student pages" + (" + exercises" if EXERCISES else ""))
 
 
 if __name__ == "__main__":
