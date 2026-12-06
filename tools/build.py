@@ -149,18 +149,22 @@ def compare_section():
 </section>"""
 
 
-def ex_img(pg, prefix, alt, sizes=None):
-    """One exercise page as a lightbox link: pages/NNN_t.jpg (520 px) opens pages/NNN.jpg (1800 px)."""
+def ex_pic(pg, prefix, alt, sizes=None):
+    """<img> for one exercise spread: pages/NNN_t.jpg (640 px), with pages/NNN.jpg (2400 px) in srcset when sizes is given."""
     n, w, h = f'{pg["n"]:03d}', pg["w"], pg["h"]
-    k = 520 / max(w, h)
+    k = 640 / max(w, h)
     src = f"{prefix}assets/exercises/pages/{n}"
     srcset = f' srcset="{src}_t.jpg {round(w * k)}w, {src}.jpg {w}w" sizes="{sizes}"' if sizes else ""
-    return (f'<a class="g-item" href="{src}.jpg"><img src="{src}_t.jpg"{srcset} alt="{E(alt)}" loading="lazy" '
-            f'width="{round(w * k)}" height="{round(h * k)}"></a>')
+    return f'<img src="{src}_t.jpg"{srcset} alt="{E(alt)}" loading="lazy" width="{round(w * k)}" height="{round(h * k)}">'
+
+
+def ex_img(pg, prefix, alt, sizes=None):
+    """The same, as a lightbox link to the 2400 px image."""
+    return f'<a class="g-item" href="{prefix}assets/exercises/pages/{pg["n"]:03d}.jpg">{ex_pic(pg, prefix, alt, sizes)}</a>'
 
 
 def ex_sections():
-    """The four exercise sections with their title page and page range."""
+    """The four exercise sections with their title spread and page range."""
     pages, secs = EXERCISES["pages"], EXERCISES["sections"][1:]
     out = []
     for i, s in enumerate(secs):
@@ -176,20 +180,20 @@ def exercises_home():
         return ""
     cover = EXERCISES["sections"][0]
     cards = "".join(f"""<a class="card" href="exercises/#{s['key']}">
-  <div class="card-img"><img src="assets/exercises/pages/{s['start']:03d}_t.jpg" srcset="assets/exercises/pages/{s['start']:03d}_t.jpg 365w, assets/exercises/pages/{s['start']:03d}.jpg 1264w" sizes="(max-width: 560px) 100vw, 300px" alt="Title page: {E(s['title'])}" loading="lazy"></div>
+  <div class="card-img">{ex_pic(s['title_page'], '', 'Title spread: ' + s['title'], '(max-width: 560px) 100vw, 300px')}</div>
   <div class="card-meta"><span class="mono small muted">Exercise {s['num']:02d}</span><span class="chip">{s['end'] - s['start']} pages</span></div>
   <h3>{E(s['title'])}</h3>
   <p class="muted">{E(s['question'])}</p>
 </a>""" for s in ex_sections())
     return f"""<section class="wrap ex-home" id="exercises">
   <h2 class="section-label mono">Exercises</h2>
-  <div class="prose"><p>{E(cover['desc'])} <a href="exercises/">See every board</a> or <a href="{EXERCISES['pdf']}">download them as one PDF</a> ({len(EXERCISES['pages'])} pages, {EXERCISES['pdf_mb']} MB).</p></div>
+  <div class="prose"><p>{E(cover['desc'])} <a href="exercises/">See every spread</a> or <a href="{EXERCISES['pdf']}">download them as one PDF</a> ({len(EXERCISES['pages'])} pages, {EXERCISES['pdf_mb']} MB).</p></div>
   <div class="ex-cards">{cards}</div>
 </section>"""
 
 
 def build_exercises(course, students):
-    """exercises/index.html: every board from the four exercises, grouped by exercise, then by student."""
+    """exercises/index.html: every spread of the four exercises, grouped by exercise, then by student."""
     ex, pre = EXERCISES, "../"
     pages, cover = ex["pages"], ex["sections"][0]
     has_page = {s["slug"] for s in students}
@@ -204,14 +208,14 @@ def build_exercises(course, students):
         for e in s["entries"]:
             boards = by.get((s["key"], e["slug"]), [])
             who = f'<a href="{pre}students/{e["slug"]}/">{E(e["name"])}</a>' if e["slug"] in has_page else E(e["name"])
-            info = (E(e["term"]) + " · " if e.get("term") else "") + f'{len(boards)} board{"s" if len(boards) != 1 else ""} · PDF p. {e["page"]}'
-            thumbs = "".join(ex_img(b, pre, f'{e["name"]}, {s["title"]}, board {j}') for j, b in enumerate(boards, 1))
+            info = (E(e["term"]) + " · " if e.get("term") else "") + f'{len(boards)} spread{"s" if len(boards) != 1 else ""} · PDF p. {e["page"]}'
+            thumbs = "".join(ex_img(b, pre, f'{e["name"]}, {s["title"]}, spread {j}') for j, b in enumerate(boards, 1))
             rows.append(f'<div class="ex-row"><div class="ex-who"><span class="ex-name">{who}</span>'
                         f'<span class="mono small muted">{info}</span></div><div class="ex-boards">{thumbs}</div></div>')
         blocks.append(f"""<section class="wrap ex-sec lb-group" id="{s['key']}">
   <h2 class="section-label mono">Exercise {s['num']:02d} · {E(s['title'])}</h2>
   <div class="ex-head">
-    {ex_img(s['title_page'], pre, 'Title page: ' + s['title'], '(max-width: 900px) 240px, 240px')}
+    {ex_img(s['title_page'], pre, 'Title spread: ' + s['title'], '(max-width: 900px) 100vw, 440px')}
     <div class="prose"><p class="ex-q">{E(s['question'])}</p><p>{E(s['desc'])}</p>
     <p class="mono small muted">{len(s['entries'])} students · PDF pages {s['start']}–{s['end']}</p></div>
   </div>
@@ -228,15 +232,15 @@ def build_exercises(course, students):
   <h1>{E(cover['title'])}</h1>
   <p class="lede">{E(cover['question'])}</p>
 </section>
-<section class="intro wrap">
+<section class="intro ex-intro wrap">
   <div class="prose">
     <p>{E(cover['desc'])}</p>
-    <p>Each exercise below opens with its title page, then every student's boards in full. Click a board to enlarge it. The same boards, with a cover and contents, are in one PDF.</p>
+    <p>Each exercise below opens with its title spread, then every student's boards in full, as spreads. Click a spread to enlarge it. The same spreads, with a cover and contents, are in one PDF.</p>
     <p class="ex-dl"><a class="btn" href="{pre}{ex['pdf']}" download>Download the PDF</a><span class="mono small muted">{len(pages)} pages · {ex['pdf_mb']} MB</span></p>
     <p class="muted small">{E(ex['note'])}</p>
     <nav class="ex-nav mono small">{nav}</nav>
   </div>
-  <aside class="ex-cover lb-group">{ex_img(first, pre, 'Cover: Exercises', '280px')}</aside>
+  <aside class="ex-cover lb-group">{ex_img(first, pre, 'Cover: Exercises', '(max-width: 900px) 100vw, 440px')}</aside>
 </section>
 {''.join(blocks)}
 """ + foot(course, pre)

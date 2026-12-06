@@ -1,18 +1,24 @@
-"""Combine the four ARCH 507 exercises into one PDF with title pages, plus web images.
+"""Combine the four ARCH 507 exercises into one PDF of spreads with title spreads, plus web images.
 
 Stages (run in order):
-  python tools/build_exercises.py plan      -> renders/exercises/plan.json (page numbers, fix targets)
-  python tools/build_exercises.py jsx       -> %TEMP%/aifonts/make.jsx  (Illustrator draws title pages + fix snippets,
-                                               since it has Montserrat and Source Sans Pro through Adobe Fonts)
-  (run make.jsx in Illustrator; it saves titles.pdf and fixes.pdf next to it)
+  python tools/build_exercises.py plan      -> renders/exercises/plan.json (sheets, spreads, page numbers, fix targets)
+  python tools/build_exercises.py jsx       -> %TEMP%/aifonts/make.jsx  (Illustrator draws the title spreads, the concept
+                                               and painting pages and the fix snippets, since it has Montserrat and
+                                               Source Sans Pro through Adobe Fonts)
+  (run make.jsx in Illustrator; it saves titles.pdf, sheets.pdf and fixes.pdf next to it)
   python tools/build_exercises.py assemble  -> assets/exercises/ARCH507_Exercises.pdf
   python tools/build_exercises.py web       -> assets/exercises/pages/*.jpg + data/exercises.json
   python tools/build_exercises.py json      -> data/exercises.json only (after editing section text)
 Then python -I tools/build.py writes exercises/index.html.
 
-Student originals in Dropbox are only read. Fixes (template leftovers) are applied to copies:
-'YOUR NAME' headers get the student's name, Frank's placeholder questions become his questions,
-and template filler text is removed. Nothing else on any board is changed.
+Every PDF page is a spread. Single sheets (parti and ControlNet sheets, Form Transfer pages) are paired side by
+side; boards that are already spread-sized stay as they are. Each parti set opens with a page naming its concept,
+each Form Transfer set with a page showing the paintings the student worked from, as named on their boards.
+A sheet left without a partner sits beside a blank page.
+
+Student originals in Dropbox are only read. Fixes (template leftovers) are applied to copies: 'YOUR NAME'
+headers and a name carried over from another student's template get the student's name, Frank's placeholder
+questions become his questions, and template filler text is removed. Nothing else on any board is changed.
 """
 import json, math, sys, re
 from pathlib import Path
@@ -127,7 +133,34 @@ FILLER = {
 FRANK_Q = {
     "Question here (eg: What is vector?)": "What is a vector?",
     "Question here (eg: How does vector work?)": "How does a vector work?",
-    "Question here (eg: How does thinking \u2018move\u2019 through vector?)": "How does thinking \u2018move\u2019 through vectors?",
+    "Question here (eg: How does thinking ‘move’ through vector?)": "How does thinking ‘move’ through vectors?",
+}
+# A header name carried over from another student's template (file -> wrong name)
+WRONG_NAME = {"FrankMichel_GENAI 3.pdf": "ITAMAR YAHAV"}
+
+# Form Transfer: the paintings each student worked from, as named on their own boards.
+# (image xref in their Form Transfer PDF, artist, title). None where the boards don't say.
+ART = {
+    "jack-barbour": [(3, "Mark Rothko", None)],
+    "arushi-chopra": [(254, "Agnes Martin", "Untitled, 1960"), (253, "Agnes Martin", "Eye Detail, 1998"), (252, "Agnes Martin", "Untitled, 1974")],
+    "angelica-facey": [(67, "Bruno Munari", "Negativo - positivo, 1996")],
+    "leo-georges": [(26, "Kazimir Malevich", "Morning in the Village After Snowstorm"), (25, "Kazimir Malevich", "Untitled"),
+                    (24, "Kazimir Malevich", "Suprematist Composition")],
+    "ravi-kumar": [(65, None, None), (84, None, None), (90, None, None), (38, None, None)],
+    "hua-lin": [(7289, "Ellsworth Kelly", None), (7290, "Ellsworth Kelly", None)],
+    "frank-michel": [(86, "Sol LeWitt", "Untitled, 1983"), (88, "Sol LeWitt", "Untitled, 1982"), (87, "Sol LeWitt", "Incomplete Open Cube No. 5-6, 1974")],
+    "riley-montgomery": [(751, "George Miller", "Modern Art Geometric Colorful Canvas Urban Landscape Contemporary Artwork"),
+                         (766, "George Miller", "Waterlily Pond"),
+                         (768, "George Miller", "Abstract Painting, Oil Painting, Original Painting, Living Room Art")],
+    "michael-natinsky": [(62, "El Lissitzky", "Proun 30 T, 1920")],
+    "emily-naumann": [(9, None, None)],
+    "yewon-seo": [(107, "Andy Warhol", "Leonardo da Vinci, The Annunciation 1473, from the series Details of Renaissance Paintings, 1984")],
+    "jack-smith": [(337, "Josef Albers", "Formulation: Articulation, 1972"), (338, "Anni Albers", "Rug Design for Child’s Room, 1928"),
+                   (339, "Anni Albers", "Nylon Rug, 1959"), (340, "Anni Albers", "Rug Design for Child’s Room, 1928"),
+                   (341, "Josef Albers", "Circle, 1933")],
+    "tamer-tubishat": [(5, "Ilya Bolotowsky", None)],
+    "itamar-yahav": [(156, "Donald Judd", None)],
+    "shuyang-zhang": [(20, None, None)],
 }
 
 SECTIONS = [
@@ -137,12 +170,25 @@ SECTIONS = [
      "With a fixed seed and a base prompt, students changed only two things: a setting such as steps or CFG, or a single word. As a grid, the images show what responds, what resists and where the model stops listening. The task was to judge how the system behaves, not which image is best."),
     ("controlnet", 3, "ControlNet", "How much of a drawing survives translation?",
      "ControlNet imposes the structure of an input, a model, sketch, render or photograph, on what the model makes. Students tested six ControlNet types at three strengths on one image, then each kept one, researched what it extracts and ignores, and redesigned the input as a drawing for machine perception."),
-    ("form", 4, "Form Transfer", "Can a painting\u2019s composition become architecture?",
+    ("form", 4, "Form Transfer", "Can a painting’s composition become architecture?",
      "Students chose a modernist artist whose work rests on simple forms and strong composition, and carried that logic, not its surface style, into architecture. Working in one mode, plan, section, elevation or perspective, they refined a scenography prompt until the model behaved like a disciplinary drawing tool."),
 ]
 COVER = ("Exercises", "How do you read a model before designing with it?",
          "Before the final project, the seminar moved through four exercises, from literacy to testing to locating agency. Students drew the vocabulary of AI, probed how a model responds to words, steered it with images, and finally used it as a disciplinary drawing tool.")
-NOTE = "Boards are reproduced as submitted. Template leftovers were corrected: placeholder names, Frank Michel\u2019s placeholder questions and filler text."
+NOTE = ("Boards are reproduced as submitted. Template leftovers were corrected: placeholder and carried-over names, "
+        "Frank Michel’s placeholder questions and filler text.")
+
+SHEET = (594.0, 846.0)        # parti / ControlNet sheet; two make a 1188 x 846 spread
+TABLOID = (792.0, 1224.0)     # Form Transfer page; two make a 1584 x 1224 spread
+SPREAD = (1188.0, 846.0)      # title spreads
+
+
+def same(a, b):
+    return abs(a[0] - b[0]) < 2 and abs(a[1] - b[1]) < 2
+
+
+def is_half(size):
+    return same(size, SHEET) or same(size, TABLOID)
 
 
 def src_pages(path):
@@ -156,41 +202,106 @@ def src_pages(path):
     return [("pdf", i, (pg.rect.width, pg.rect.height)) for i, pg in enumerate(d) if pg.rect.width > 100]
 
 
+def art_layout(slug):
+    """Painting page: the student's source paintings, small and centred, with artist and title captions."""
+    works = ART[slug]
+    path = f"{STUDENTS[slug][2]}/{FORM[slug][0]}"
+    d = pymupdf.open(SRC / path)
+    W, H = TABLOID
+    n = len(works)
+    box = 150 if n == 1 else (130 if n <= 3 else 110)
+    cols = min(n, 3); rows = math.ceil(n / cols)
+    cellw, gapx, gapy, caph = 150, 24, 22, 40
+    artists = {a for _, a, _ in works}
+    shared = n > 1 and len(artists) == 1 and None not in artists
+    lines = []
+    for _, a, t in works:
+        ls = []
+        if t:
+            ls.append([t, "Montserrat-Italic"])
+        if a and not shared:
+            ls.append([a, "Montserrat-Regular"])
+        lines.append(ls)
+    rowh = box + (10 + caph if any(lines) else 0)
+    footer = 18 if shared else 0
+    bh = rows * rowh + (rows - 1) * gapy + footer
+    y0 = H / 2 - bh / 2
+    imgs, caps = [], []
+    for i, (xref, a, t) in enumerate(works):
+        r, c = divmod(i, cols)
+        k = min(cols, n - r * cols)
+        cx0 = W / 2 - (k * cellw + (k - 1) * gapx) / 2 + c * (cellw + gapx)
+        ry = y0 + r * (rowh + gapy)
+        iw, ih = int(d.xref_get_key(xref, "Width")[1]), int(d.xref_get_key(xref, "Height")[1])
+        s = min(box / iw, box / ih)
+        w, h = iw * s, ih * s
+        x0 = cx0 + (cellw - w) / 2
+        imgs.append({"xref": xref, "rect": [x0, ry + box - h, x0 + w, ry + box]})
+        if lines[i]:
+            caps.append({"rect": [cx0, ry + box + 10, cx0 + cellw, ry + box + 10 + caph], "lines": lines[i]})
+    if shared:
+        caps.append({"rect": [W / 2 - 200, y0 + bh - footer + 6, W / 2 + 200, y0 + bh + 12], "lines": [[works[0][1], "Montserrat-Regular"]]})
+    return {"file": path, "imgs": imgs, "caps": caps}
+
+
 def plan():
-    pages = []          # sequence of page specs
-    toc = {}            # section -> list of entries
+    """Sheets (single pages, in order) and the spreads they are paired into. Contents page numbers are spreads."""
+    sheets, runs = [], []
     def add(spec):
-        pages.append(spec); return len(pages)
-    add({"kind": "title", "section": "cover"})
+        sheets.append(spec); return len(sheets)
+    runs.append({"section": "cover", "slug": None, "term": None, "sheets": [add({"kind": "title", "section": "cover", "size": list(SPREAD)})]})
     for key, num, *_ in SECTIONS:
-        start = add({"kind": "title", "section": key})
-        entries = []
+        runs.append({"section": key, "slug": None, "term": None, "sheets": [add({"kind": "title", "section": key, "size": list(SPREAD)})]})
         if key == "parti":
             seq = [(slug, term, [f]) for slug, term, f in PARTI]
         else:
             table = {"txt2img": TXT2IMG, "controlnet": CONTROLNET, "form": FORM}[key]
             seq = [(slug, None, table[slug]) for slug in SURNAME_ORDER]
         for slug, term, files in seq:
-            first = None
+            run = []
+            if key == "parti":   # a page naming the concept, left of the first sheet
+                run.append(add({"kind": "concept", "section": key, "slug": slug, "term": term, "size": list(SHEET)}))
+            if key == "form":    # the paintings the student worked from, left of their first page
+                run.append(add({"kind": "art", "section": key, "slug": slug, "size": list(TABLOID), "art": art_layout(slug)}))
             for f in files:
                 path = f"{STUDENTS[slug][2]}/{f}"
                 for kind, idx, size in src_pages(path):
-                    n = add({"kind": kind, "file": path, "page": idx, "size": size, "section": key, "slug": slug})
-                    first = first or n
-            entries.append({"slug": slug, "name": STUDENTS[slug][0], "term": term, "page": first})
-        toc[key] = {"start": start, "entries": entries}
-    # fix targets
+                    run.append(add({"kind": kind, "file": path, "page": idx, "size": list(size), "section": key, "slug": slug}))
+            runs.append({"section": key, "slug": slug, "term": term, "sheets": run})
+    spreads, toc = [], {}
+    for r in runs:
+        ss, i, first = r["sheets"], 0, None
+        while i < len(ss):
+            a = sheets[ss[i] - 1]
+            if is_half(a["size"]):
+                if i + 1 < len(ss) and same(sheets[ss[i + 1] - 1]["size"], a["size"]):
+                    pair = [ss[i], ss[i + 1]]; i += 2
+                else:   # no partner: a blank page of the same size
+                    pair = [ss[i], add({"kind": "blank", "section": r["section"], "slug": r["slug"], "size": a["size"]})]; i += 1
+                size = [a["size"][0] * 2, a["size"][1]]
+            else:
+                pair, size = [ss[i]], a["size"]; i += 1
+            spreads.append({"sheets": pair, "size": size, "section": r["section"], "slug": r["slug"],
+                            "kind": "title" if a["kind"] == "title" else "board"})
+            first = first or len(spreads)
+        if r["slug"] is None:
+            if r["section"] != "cover":
+                toc[r["section"]] = {"start": first, "entries": []}
+        else:
+            toc[r["section"]]["entries"].append({"slug": r["slug"], "name": STUDENTS[r["slug"]][0], "term": r["term"], "page": first})
+    # fix targets (page = sheet number)
     fixes = []
-    for n, spec in enumerate(pages, 1):
+    for n, spec in enumerate(sheets, 1):
         if spec["kind"] != "pdf":
             continue
         d = pymupdf.open(SRC / spec["file"]); pg = d[spec["page"]]
         fname = Path(spec["file"]).name
-        for r in pg.search_for("YOUR NAME"):
-            span = span_at(pg, r)
-            fixes.append({"page": n, "type": "replace", "rect": list(r), "text": STUDENTS[spec["slug"]][1],
-                          "font": span["font"], "size": span["size"], "align": "right",
-                          "x": r.x1, "y": span["origin"][1], "pagesize": spec["size"]})
+        for probe in ["YOUR NAME"] + ([WRONG_NAME[fname]] if fname in WRONG_NAME else []):
+            for r in pg.search_for(probe):
+                span = span_at(pg, r)
+                fixes.append({"page": n, "type": "replace", "rect": list(r), "text": STUDENTS[spec["slug"]][1],
+                              "font": span["font"], "size": span["size"], "align": "right",
+                              "x": r.x1, "y": span["origin"][1], "pagesize": spec["size"]})
         if fname == "YourName_YourWord_PartiDiagramfrankv.pdf":
             for old, new in FRANK_Q.items():
                 for r in pg.search_for(old):
@@ -202,8 +313,10 @@ def plan():
             for r in phrase_rects(pg, start, end):
                 fixes.append({"page": n, "type": "remove", "rect": list(r)})
     WORK.mkdir(parents=True, exist_ok=True)
-    json.dump({"pages": pages, "toc": toc, "fixes": fixes}, open(WORK / "plan.json", "w"), indent=1)
-    print(f"{len(pages)} pages; fixes: {sum(f['type']=='replace' for f in fixes)} replacements, {sum(f['type']=='remove' for f in fixes)} removals")
+    json.dump({"sheets": sheets, "spreads": spreads, "toc": toc, "fixes": fixes}, open(WORK / "plan.json", "w"), indent=1)
+    blanks = sum(s["kind"] == "blank" for s in sheets)
+    print(f"{len(sheets)} sheets -> {len(spreads)} spreads ({blanks} blank halves); "
+          f"fixes: {sum(f['type'] == 'replace' for f in fixes)} replacements, {sum(f['type'] == 'remove' for f in fixes)} removals")
     for k, v in toc.items():
         print(k, v["start"], [(e["name"], e["page"]) for e in v["entries"]])
 
@@ -239,7 +352,7 @@ def phrase_rects(pg, start, end):
 GREEN = (138, 255, 46)   # template dashed-line green (0.541, 1.0, 0.18)
 
 def diagrams():
-    """Circle diagrams per title page, in page coordinates (y down)."""
+    """Circle diagrams per title spread, drawn in 594 x 846 page coordinates (y down), scaled up by spread_diagram()."""
     D = {}
     def C(x, y, r, label="", size=6.7, stroke=None): return {"x": x, "y": y, "r": r, "label": label, "size": size, "stroke": stroke}
     # cover: four exercises
@@ -281,30 +394,45 @@ def diagrams():
     return D
 
 
+def spread_diagram(G, box=(60, 150, 860, 790)):
+    """Scale a page diagram up so it runs across the title spread, left of the text column."""
+    cs = G["circles"]
+    x0 = min(c["x"] - c["r"] for c in cs); x1 = max(c["x"] + c["r"] for c in cs)
+    y0 = min(c["y"] - c["r"] for c in cs); y1 = max(c["y"] + c["r"] for c in cs)
+    s = min((box[2] - box[0]) / (x1 - x0), (box[3] - box[1]) / (y1 - y0))
+    ox = box[0] + ((box[2] - box[0]) - (x1 - x0) * s) / 2 - x0 * s
+    oy = box[1] + ((box[3] - box[1]) - (y1 - y0) * s) / 2 - y0 * s
+    for c in cs:   # the link endpoints are these same dicts
+        c.update(x=ox + c["x"] * s, y=oy + c["y"] * s, r=c["r"] * s, size=c["size"] * s)
+    if "matrix" in G:
+        m = G["matrix"]; m.update(x=ox + m["x"] * s, y=oy + m["y"] * s, cell=m["cell"] * s, gap=m["gap"] * s)
+        gx, gy, gt = G["grid_label"]; G["grid_label"] = [ox + gx * s, oy + gy * s, gt, 13 * s]
+    G["scale"] = s
+    return G
+
+
 def jsx():
     P = json.load(open(WORK / "plan.json"))
     toc = P["toc"]
-    D = diagrams()
-    titles = []
-    # cover
-    cover_contents = [(str(toc[k]["start"]), f"{num}  {title}") for k, num, title, *_ in SECTIONS]
-    titles.append({"key": "cover", "title": COVER[0], "question": COVER[1], "desc": COVER[2], "num": "",
-                   "cols": [("Contents", cover_contents, 12), ("Students", [("", STUDENTS[s][0]) for s in SURNAME_ORDER], 8.4)]})
+    D = {k: spread_diagram(G) for k, G in diagrams().items()}
+    titles = [{"key": "cover", "kicker": "ARCH 507  |  Generative AI: Thinking and Designing with Machine Intelligence  |  Winter 2026",
+               "title": COVER[0], "question": COVER[1], "desc": COVER[2],
+               "rows": [[str(toc[k]["start"]), f"{num}  {title}"] for k, num, title, *_ in SECTIONS],
+               "students": [STUDENTS[s][0] for s in SURNAME_ORDER], "note": NOTE, "diagram": D["cover"]}]
     for key, num, title, q, desc in SECTIONS:
-        ents = toc[key]["entries"]
-        rows = [(str(e["page"]), (f"{e['term']}, {e['name']}" if e["term"] else e["name"])) for e in ents]
-        half = (len(rows) + 1) // 2
-        titles.append({"key": key, "title": title, "question": q, "desc": desc, "num": str(num),
-                       "cols": [("Contents", rows[:half], 12), ("", rows[half:], 12)]})
+        rows = [[str(e["page"]), f"{e['term']}, {e['name']}" if e["term"] else e["name"]] for e in toc[key]["entries"]]
+        titles.append({"key": key, "kicker": f"Exercise {num:02d}", "title": title, "question": q, "desc": desc, "rows": rows, "diagram": D[key]})
     for t in titles:
-        t["diagram"] = D[t["key"]]
         t["diagram"]["links"] = [list(l) + [1] * (3 - len(l)) for l in t["diagram"]["links"]]
+    extra = [{"kind": "concept", "size": s["size"], "term": s["term"]} if s["kind"] == "concept" else
+             {"kind": "art", "size": s["size"], "caps": s["art"]["caps"]}
+             for s in P["sheets"] if s["kind"] in ("concept", "art")]
     fixes = [f for f in P["fixes"] if f["type"] == "replace"]
-    js = JSX_TEMPLATE.replace("__DATA__", json.dumps({"titles": titles, "fixes": fixes, "note": NOTE, "green": GREEN,
+    js = JSX_TEMPLATE.replace("__DATA__", json.dumps({"titles": titles, "extra": extra, "fixes": fixes, "green": GREEN,
                                                      "out": str(AIWORK).replace("\\", "/")}))
     AIWORK.mkdir(exist_ok=True)
     (AIWORK / "make.jsx").write_text(js, "utf-8")
-    print("wrote", AIWORK / "make.jsx", len(titles), "title pages,", len(fixes), "fix snippets")
+    print("wrote", AIWORK / "make.jsx", len(titles), "title spreads,", len(extra), "concept/painting pages,", len(fixes), "fix snippets")
 
 
 JSX_TEMPLATE = r"""
@@ -321,85 +449,99 @@ function ptext(doc, ox, oy, x, y, s, font, size, color, just){
   if (just) { t.textRange.paragraphAttributes.justification = just; }
   return t;
 }
-function line(doc, ox, oy, x1, y1, x2, y2, w){
+function line(doc, ox, oy, x1, y1, x2, y2, w, color){
   var p = doc.pathItems.add(); p.setEntirePath([[ox+x1, oy-y1],[ox+x2, oy-y2]]);
-  p.filled=false; p.stroked=true; p.strokeColor=BLACK; p.strokeWidth=w; return p;
+  p.filled=false; p.stroked=true; p.strokeColor=color||BLACK; p.strokeWidth=w; return p;
 }
+function cross(doc, ox, oy, x, y, color){ line(doc,ox,oy,x,y-6.85,x,y+6.85,1,color); line(doc,ox,oy,x-6.85,y,x+6.85,y,1,color); }
+function area(doc, ox, oy, r, lines, size, lead, color, just){
+  // r = [x0, y0, x1, y1] (y down); lines = [[text, font], ...], one paragraph each
+  var b = doc.pathItems.rectangle(oy - r[1], ox + r[0], r[2] - r[0], r[3] - r[1]); b.filled=false; b.stroked=false;
+  var t = doc.textFrames.areaText(b), s = [];
+  for (var i=0;i<lines.length;i++) s.push(lines[i][0]);
+  t.contents = s.join("\r");
+  var a = t.textRange.characterAttributes; a.size=size; a.autoLeading=false; a.leading=lead; a.fillColor=color;
+  t.textRange.paragraphAttributes.justification = just || Justification.LEFT;
+  for (var k=0;k<lines.length;k++) t.paragraphs[k].characterAttributes.textFont = F(lines[k][1]);
+  try { t.firstBaseline = FirstBaselineType.LEADING; } catch(e) {}
+  return t;
+}
+// title spreads are the template's colours flipped: white circles with black labels on black
 function circle(doc, ox, oy, c){
   var e = doc.pathItems.ellipse(oy - (c.y - c.r), ox + c.x - c.r, 2*c.r, 2*c.r);
-  e.filled=true; e.fillColor=BLACK; e.stroked=true; e.strokeColor=WHITE; e.strokeWidth = Math.max(0.74, Math.min(1.95, c.r/45));
+  e.filled=true; e.fillColor=WHITE; e.stroked=true; e.strokeColor=BLACK; e.strokeWidth = Math.max(0.74, Math.min(1.95, c.r/45));
   return e;
 }
 function label(doc, ox, oy, c){
   if (!c.label) return;
   var lines = c.label.split("\n"), lead = c.size*1.15;
   var y0 = c.y + c.size*0.36 - (lines.length-1)*lead/2;
-  for (var i=0;i<lines.length;i++) ptext(doc, ox, oy, c.x, y0 + i*lead, lines[i], "Montserrat-Light", c.size, WHITE, Justification.CENTER);
+  for (var i=0;i<lines.length;i++) ptext(doc, ox, oy, c.x, y0 + i*lead, lines[i], "Montserrat-Light", c.size, BLACK, Justification.CENTER);
 }
-function link(doc, ox, oy, a, b, arrow, sign){
-  // dashed curve from edge of a to edge of b, bowed to the left of the direction
+function link(doc, ox, oy, a, b, sign, S){
+  // dashed curve from the edge of a to the edge of b, bowed to the left of the direction
   var dx=b.x-a.x, dy=b.y-a.y, L=Math.sqrt(dx*dx+dy*dy), ux=dx/L, uy=dy/L;
   var bow = 0.22*L*(sign||1), nx=-uy, ny=ux;
   var mx=(a.x+b.x)/2+nx*bow, my=(a.y+b.y)/2+ny*bow;
   function bez(t){var s=1-t;return [s*s*a.x+2*s*t*mx+t*t*b.x, s*s*a.y+2*s*t*my+t*t*b.y];}
-  function inside(p,c){var X=p[0]-c.x,Y=p[1]-c.y;return Math.sqrt(X*X+Y*Y)<c.r+3;}
-  var pts=[], N=80;
+  function inside(p,c){var X=p[0]-c.x,Y=p[1]-c.y;return Math.sqrt(X*X+Y*Y)<c.r+3*S;}
+  var pts=[], N=100;
   for (var i=0;i<=N;i++){var p=bez(i/N); if(!inside(p,a)&&!inside(p,b)) pts.push(p);}
-  if (pts.length<2) return;
+  if (pts.length<3) return;
   var path=doc.pathItems.add(), arr=[];
   for (var j=0;j<pts.length;j++) arr.push([ox+pts[j][0], oy-pts[j][1]]);
-  path.setEntirePath(arr); path.filled=false; path.stroked=true; path.strokeColor=GREEN; path.strokeWidth=1.187;
-  path.strokeDashes=[4.749,4.749];
-  if (arrow){
-    var e=pts[pts.length-1], q=pts[pts.length-3], ax=e[0]-q[0], ay=e[1]-q[1], al=Math.sqrt(ax*ax+ay*ay); ax/=al; ay/=al;
-    var px=-ay, py=ax, len=6.5, wid=4;
-    var h=doc.pathItems.add();
-    h.setEntirePath([[ox+e[0],oy-e[1]],[ox+e[0]-ax*len+px*wid,oy-(e[1]-ay*len+py*wid)],[ox+e[0]-ax*len*0.6,oy-(e[1]-ay*len*0.6)],[ox+e[0]-ax*len-px*wid,oy-(e[1]-ay*len-py*wid)]]);
-    h.closed=true; h.filled=true; h.fillColor=GREEN; h.stroked=false;
-  }
+  path.setEntirePath(arr); path.filled=false; path.stroked=true; path.strokeColor=GREEN; path.strokeWidth=1.187*S;
+  path.strokeDashes=[4.749*S,4.749*S];
+  var e=pts[pts.length-1], q=pts[pts.length-3], ax=e[0]-q[0], ay=e[1]-q[1], al=Math.sqrt(ax*ax+ay*ay); ax/=al; ay/=al;
+  var px=-ay, py=ax, len=6.5*S, wid=4*S;
+  var h=doc.pathItems.add();
+  h.setEntirePath([[ox+e[0],oy-e[1]],[ox+e[0]-ax*len+px*wid,oy-(e[1]-ay*len+py*wid)],[ox+e[0]-ax*len*0.6,oy-(e[1]-ay*len*0.6)],[ox+e[0]-ax*len-px*wid,oy-(e[1]-ay*len-py*wid)]]);
+  h.closed=true; h.filled=true; h.fillColor=GREEN; h.stroked=false;
 }
-function titlePage(doc, ox, oy, T){
-  // frame: crosshairs, rules
-  line(doc,ox,oy,559.1,28.0,559.1,41.7,1); line(doc,ox,oy,552.2,35.1,565.9,35.1,1);
-  line(doc,ox,oy,35.3,803.9,35.3,817.6,1); line(doc,ox,oy,28.5,811.0,42.1,811.0,1);
-  line(doc,ox,oy,34.9,104.1,559.1,104.1,1); line(doc,ox,oy,34.9,621.5,559.1,621.5,1);
-  ptext(doc,ox,oy,35.0,49.8,T.title,"SourceSansPro-Black",21,BLACK);
-  ptext(doc,ox,oy,35.0,78.6,T.question,"Montserrat-Italic",12,BLACK);
-  ptext(doc,ox,oy,559.1,79.8,"ARCH 507 | Generative AI","Montserrat-Bold",5,BLACK,Justification.RIGHT);
-  ptext(doc,ox,oy,559.1,85.8,"Thinking and Designing with Machine Intelligence","Montserrat-Bold",5,BLACK,Justification.RIGHT);
-  ptext(doc,ox,oy,559.1,97.8,"WINTER 2026","Montserrat-Bold",5,BLACK,Justification.RIGHT);
-  if (T.num) ptext(doc,ox,oy,559.2,810.0,T.num,"SourceSansPro-Black",21,BLACK,Justification.RIGHT);
-  // diagram
-  var G=T.diagram, i;
+function titleSpread(doc, ox, oy, T){
+  var W=1188, H=846, i;
+  var bg = doc.pathItems.rectangle(oy, ox, W, H); bg.filled=true; bg.fillColor=BLACK; bg.stroked=false;
+  cross(doc,ox,oy,W-34.9,35.1,WHITE); cross(doc,ox,oy,35.3,H-35.0,WHITE);
+  ptext(doc,ox,oy,35,44,T.kicker,"Montserrat-Regular",9,WHITE);
+  ptext(doc,ox,oy,35,88,T.title,"SourceSansPro-Black",40,WHITE);
+  ptext(doc,ox,oy,35,114,T.question,"Montserrat-Italic",15,WHITE);
+  // diagram across the spread
+  var G=T.diagram, S=G.scale;
   for (i=0;i<G.circles.length;i++) circle(doc,ox,oy,G.circles[i]);
   if (G.matrix){ var m=G.matrix, w=m.n*m.cell+(m.n-1)*m.gap, x0=m.x-w/2, y0=m.y-w/2;
-    for (var r=0;r<m.n;r++) for (var c=0;c<m.n;c++){ var s=doc.pathItems.rectangle(oy-(y0+r*(m.cell+m.gap)), ox+x0+c*(m.cell+m.gap), m.cell, m.cell); s.filled=true; s.fillColor=WHITE; s.stroked=false; }
-    ptext(doc,ox,oy,G.grid_label[0],G.grid_label[1],G.grid_label[2],"Montserrat-Light",13,WHITE,Justification.CENTER); }
-  for (i=0;i<G.links.length;i++) link(doc,ox,oy,G.links[i][0],G.links[i][1], true, G.links[i][2]);
+    for (var r=0;r<m.n;r++) for (var c=0;c<m.n;c++){ var s=doc.pathItems.rectangle(oy-(y0+r*(m.cell+m.gap)), ox+x0+c*(m.cell+m.gap), m.cell, m.cell); s.filled=true; s.fillColor=BLACK; s.stroked=false; }
+    ptext(doc,ox,oy,G.grid_label[0],G.grid_label[1],G.grid_label[2],"Montserrat-Light",G.grid_label[3],BLACK,Justification.CENTER); }
+  for (i=0;i<G.links.length;i++) link(doc,ox,oy,G.links[i][0],G.links[i][1],G.links[i][2],S);
   for (i=0;i<G.circles.length;i++) label(doc,ox,oy,G.circles[i]);
-  // note, in the template's Sources slot
-  var nb = doc.pathItems.rectangle(oy-556, ox+389, 170, 40); nb.filled=false; nb.stroked=false;
-  var nt = doc.textFrames.areaText(nb); nt.contents = "Note: " + D.note;
-  var na = nt.textRange.characterAttributes; na.textFont=F("Montserrat-Italic"); na.size=5; na.autoLeading=false; na.leading=6; na.fillColor=BLACK;
-  nt.textRange.paragraphAttributes.justification = Justification.RIGHT;
-  for (i=0;i<5;i++) nt.textRange.characters[i].characterAttributes.textFont = F("Montserrat-Bold");
-  // description
-  ptext(doc,ox,oy,35.3,646.0,"Description","SourceSansPro-Black",10,BLACK);
-  var db = doc.pathItems.rectangle(oy-658.4, ox+35.3, 165, 140); db.filled=false; db.stroked=false;
-  var dt = doc.textFrames.areaText(db); dt.contents = T.desc;
-  var da = dt.textRange.characterAttributes; da.textFont=F("Montserrat-Regular"); da.size=10; da.autoLeading=false; da.leading=12; da.fillColor=BLACK;
-  try { dt.firstBaseline = FirstBaselineType.LEADING; } catch(e) {}
-  // contents columns
-  var colx=[210.5, 385.7];
-  for (var k=0;k<T.cols.length;k++){
-    var head=T.cols[k][0], rows=T.cols[k][1], lead=T.cols[k][2]||12, x=colx[k];
-    if (head) ptext(doc,ox,oy,x,646.0,head,"SourceSansPro-Black",10,BLACK);
-    for (var r2=0;r2<rows.length;r2++){
-      var yy = 670.4 + r2*lead;
-      if (rows[r2][0]) { ptext(doc,ox,oy,x+14,yy,rows[r2][0],"Montserrat-Bold",8,BLACK,Justification.RIGHT); ptext(doc,ox,oy,x+20,yy,rows[r2][1],"Montserrat-Regular",8,BLACK); }
-      else ptext(doc,ox,oy,x,yy,rows[r2][1],"Montserrat-Regular",8,BLACK);
-    }
+  // text column on the right page
+  var x=900, xr=W-34.9, y;
+  ptext(doc,ox,oy,x,150,"Description","SourceSansPro-Black",10,WHITE);
+  area(doc,ox,oy,[x,158,xr,330],[[T.desc,"Montserrat-Regular"]],9.5,12.5,WHITE);
+  y = 350;
+  ptext(doc,ox,oy,x,y,"Contents","SourceSansPro-Black",10,WHITE); y += 20;
+  for (i=0;i<T.rows.length;i++){
+    ptext(doc,ox,oy,x+16,y,T.rows[i][0],"Montserrat-Bold",8.5,WHITE,Justification.RIGHT);
+    ptext(doc,ox,oy,x+24,y,T.rows[i][1],"Montserrat-Regular",8.5,WHITE); y += 13;
   }
+  if (T.students){
+    y += 16; ptext(doc,ox,oy,x,y,"Students","SourceSansPro-Black",10,WHITE); y += 20;
+    for (i=0;i<T.students.length;i++){ ptext(doc,ox,oy,x,y,T.students[i],"Montserrat-Regular",8.5,WHITE); y += 12; }
+  }
+  if (T.note){
+    var nt = area(doc,ox,oy,[x,772,xr,800],[["Note: " + T.note,"Montserrat-Italic"]],6,7.5,WHITE);
+    for (i=0;i<5;i++) nt.textRange.characters[i].characterAttributes.textFont = F("Montserrat-Bold");
+  }
+}
+function conceptPage(doc, ox, oy, E){
+  // left of a student's first parti sheet: the template's crosshairs and the concept, small and centred
+  cross(doc,ox,oy,559.1,35.1,BLACK); cross(doc,ox,oy,35.3,811.0,BLACK);
+  ptext(doc,ox,oy,297,426.6,E.term,"Montserrat-Regular",10,BLACK,Justification.CENTER);
+}
+function artPage(doc, ox, oy, E){
+  // left of a student's first Form Transfer page: crosshair as on the template's left pages, captions
+  // (the paintings themselves are placed afterwards, from the student's PDF)
+  cross(doc,ox,oy,36,1188,BLACK);
+  for (var i=0;i<E.caps.length;i++) area(doc,ox,oy,E.caps[i].rect,E.caps[i].lines,7,9,BLACK,Justification.CENTER);
 }
 function saveAll(doc, path){
   var o = new PDFSaveOptions(); o.compatibility = PDFCompatibility.ACROBAT7; o.preserveEditability=false; o.viewAfterSaving=false;
@@ -407,26 +549,33 @@ function saveAll(doc, path){
   doc.saveAs(new File(path), o);
   doc.close(SaveOptions.DONOTSAVECHANGES);
 }
+// lays artboards out in rows on the canvas; returns [ox, oy] for the next one
+function Placer(doc){ this.doc=doc; this.x=-7500; this.y=7500; this.rowh=0; this.n=0; }
+Placer.prototype.add = function(W, H){
+  if (this.x + W > 7500) { this.x = -7500; this.y -= this.rowh + 100; this.rowh = 0; }
+  var r=[this.x, this.y, this.x+W, this.y-H], o=[this.x, this.y];
+  if (this.n==0) this.doc.artboards[0].artboardRect = r; else this.doc.artboards.add(r);
+  this.n++; this.x += W + 100; this.rowh = Math.max(this.rowh, H);
+  return o;
+};
 var log = new File(D.out + "/make.log"); log.open("w");
 try {
-  // title pages: one artboard each
-  var doc = app.documents.add(DocumentColorSpace.RGB, 594, 846);
-  for (var i=0;i<D.titles.length;i++){
-    var ox = i*700, rect=[ox,0,ox+594,-846];
-    if (i==0) doc.artboards[0].artboardRect = rect; else doc.artboards.add(rect);
-    titlePage(doc, ox, 0, D.titles[i]);
-  }
+  var doc = app.documents.add(DocumentColorSpace.RGB, 1188, 846), pl = new Placer(doc), o;
+  for (var i=0;i<D.titles.length;i++){ o = pl.add(1188, 846); titleSpread(doc, o[0], o[1], D.titles[i]); }
   saveAll(doc, D.out + "/titles.pdf");
   log.writeln("titles ok");
+  var sd = app.documents.add(DocumentColorSpace.RGB, 594, 846), ps = new Placer(sd);
+  for (var k=0;k<D.extra.length;k++){
+    var E = D.extra[k]; o = ps.add(E.size[0], E.size[1]);
+    if (E.kind == "concept") conceptPage(sd, o[0], o[1], E); else artPage(sd, o[0], o[1], E);
+  }
+  saveAll(sd, D.out + "/sheets.pdf");
+  log.writeln("sheets ok");
   // fix snippets: one artboard per fix, same size as the target page
-  var fd = app.documents.add(DocumentColorSpace.RGB, 594, 846), col=0, rowy=0, rowh=0, x=0;
+  var fd = app.documents.add(DocumentColorSpace.RGB, 594, 846), pf = new Placer(fd);
   for (var j=0;j<D.fixes.length;j++){
-    var f=D.fixes[j], W=f.pagesize[0], H=f.pagesize[1];
-    if (x + W > 15000) { x = 0; rowy -= rowh + 100; rowh = 0; }
-    var r=[x-7000, rowy+7000, x-7000+W, rowy+7000-H];
-    if (j==0) fd.artboards[0].artboardRect = r; else fd.artboards.add(r);
-    ptext(fd, x-7000, rowy+7000, f.x, f.y, f.text, f.font, f.size, BLACK, f.align=="right"?Justification.RIGHT:Justification.LEFT);
-    x += W + 100; rowh = Math.max(rowh, H);
+    var f=D.fixes[j]; o = pf.add(f.pagesize[0], f.pagesize[1]);
+    ptext(fd, o[0], o[1], f.x, f.y, f.text, f.font, f.size, BLACK, f.align=="right"?Justification.RIGHT:Justification.LEFT);
   }
   saveAll(fd, D.out + "/fixes.pdf");
   log.writeln("fixes ok");
@@ -443,96 +592,152 @@ def page_props(doc, page):
     return {k: int(x) for k, x in re.findall(r"/(\w+)\s+(\d+)\s+0\s+R", val or "")}
 
 
+def image_bytes(doc, xref):
+    """An image from a student's PDF as RGB JPEG bytes (no edits)."""
+    pix = pymupdf.Pixmap(doc, xref)
+    if pix.alpha:
+        pix = pymupdf.Pixmap(pix, 0)
+    if pix.colorspace is None or pix.colorspace.n != 3:
+        pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
+    return pix.tobytes("jpeg", jpg_quality=92)
+
+
+OFF_TAG = "~hidden"
+
 def assemble():
     P = json.load(open(WORK / "plan.json"))
+    sheets, spreads = P["sheets"], P["spreads"]
     titles = pymupdf.open(AIWORK / "titles.pdf")
+    extra = pymupdf.open(AIWORK / "sheets.pdf")
     fixes = pymupdf.open(AIWORK / "fixes.pdf")
     order = ["cover"] + [s[0] for s in SECTIONS]
-    by_page = {}
+    by_sheet = {}
     for f in P["fixes"]:
-        by_page.setdefault(f["page"], []).append(f)
-    out = pymupdf.open(); snip = 0
+        by_sheet.setdefault(f["page"], []).append(f)
+    # 1) every sheet as its own page, with fixes applied
+    single, where = pymupdf.open(), {}
+    snip = k_extra = 0
     cache = {}
-    # Copying a page drops the source's layer settings, so hidden layers (the template's
-    # "Guides") would show. Collect every layer and re-hide the ones that were off.
+    # Copying a page drops the source's layer settings, so hidden layers (the template's "Guides")
+    # would show. Collect every layer and remember the ones that were off.
     ocg_all, ocg_off = [], []
-    for n, spec in enumerate(P["pages"], 1):
-        if spec["kind"] == "title":
-            out.insert_pdf(titles, from_page=order.index(spec["section"]), to_page=order.index(spec["section"]))
+    for n, spec in enumerate(sheets, 1):
+        kind = spec["kind"]
+        if kind == "title":
             continue
-        if spec["kind"] == "img":
-            w, h = spec["size"]
-            pg = out.new_page(width=w, height=h)
+        w, h = spec["size"]
+        if kind == "img":
+            pg = single.new_page(width=w, height=h)
             pg.insert_image(pg.rect, filename=str(SRC / spec["file"]))
-            continue
-        src = cache.get(spec["file"]) or pymupdf.open(SRC / spec["file"])
-        cache = {spec["file"]: src}
-        out.insert_pdf(src, from_page=spec["page"], to_page=spec["page"])
-        pg = out[-1]
-        src_ocgs = src.get_ocgs()
-        if src_ocgs:
-            src_props = page_props(src, src[spec["page"]])
-            for key, ox in page_props(out, pg).items():
-                sx = src_props.get(key)
-                if sx in src_ocgs and ox not in ocg_all:
-                    ocg_all.append(ox)
-                    if not src_ocgs[sx]["on"]:
-                        ocg_off.append(ox)
-        fl = by_page.get(n, [])
-        if fl:
-            for f in fl:
-                pg.add_redact_annot(pymupdf.Rect(f["rect"]), fill=False)
-            pg.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE, graphics=pymupdf.PDF_REDACT_LINE_ART_NONE)
-            for f in fl:
-                if f["type"] == "replace":
-                    # fixes.pdf pages follow the order of replacement fixes in plan.json
-                    pg.show_pdf_page(pg.rect, fixes, snip, overlay=True); snip += 1
-        if n % 25 == 0:
-            print("page", n, flush=True)
+        elif kind == "blank":
+            single.new_page(width=w, height=h)
+        elif kind in ("concept", "art"):
+            single.insert_pdf(extra, from_page=k_extra, to_page=k_extra); k_extra += 1
+            if kind == "art":
+                pg, A = single[-1], spec["art"]
+                src = pymupdf.open(SRC / A["file"])
+                for im in A["imgs"]:
+                    pg.insert_image(pymupdf.Rect(im["rect"]), stream=image_bytes(src, im["xref"]))
+        else:
+            src = cache.get(spec["file"]) or pymupdf.open(SRC / spec["file"])
+            cache = {spec["file"]: src}
+            single.insert_pdf(src, from_page=spec["page"], to_page=spec["page"])
+            pg = single[-1]
+            src_ocgs = src.get_ocgs()
+            if src_ocgs:
+                src_props = page_props(src, src[spec["page"]])
+                for key, ox in page_props(single, pg).items():
+                    sx = src_props.get(key)
+                    if sx in src_ocgs and ox not in ocg_all:
+                        ocg_all.append(ox)
+                        if not src_ocgs[sx]["on"]:
+                            ocg_off.append(ox)
+            fl = by_sheet.get(n, [])
+            if fl:
+                for f in fl:
+                    pg.add_redact_annot(pymupdf.Rect(f["rect"]), fill=False)
+                pg.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE, graphics=pymupdf.PDF_REDACT_LINE_ART_NONE)
+                for f in fl:
+                    if f["type"] == "replace":
+                        # fixes.pdf pages follow the order of replacement fixes in plan.json
+                        pg.show_pdf_page(pg.rect, fixes, snip, overlay=True); snip += 1
+        where[n] = len(single) - 1
+        if n % 50 == 0:
+            print("sheet", n, flush=True)
     assert snip == len(fixes), (snip, len(fixes))
-    if ocg_all:
+    assert k_extra == len(extra), (k_extra, len(extra))
+    # tag the hidden layers by name, so they can be found again once the pages are copied into spreads
+    for x in ocg_off:
+        single.xref_set_key(x, "Name", pymupdf.get_pdf_str(single.xref_get_key(x, "Name")[1] + OFF_TAG))
+    print("compressing images...", flush=True)
+    single.rewrite_images(dpi_threshold=180, dpi_target=150, quality=78)
+    # 2) spreads
+    out = pymupdf.open()
+    for sp in spreads:
+        ks = sp["sheets"]
+        if sp["kind"] == "title":
+            t = order.index(sp["section"])
+            out.insert_pdf(titles, from_page=t, to_page=t)
+        elif len(ks) == 1:
+            out.insert_pdf(single, from_page=where[ks[0]], to_page=where[ks[0]])
+        else:
+            W, H = sp["size"]
+            pg = out.new_page(width=W, height=H); x = 0
+            for k in ks:
+                w, h = sheets[k - 1]["size"]
+                pg.show_pdf_page(pymupdf.Rect(x, 0, x + w, h), single, where[k]); x += w
+    layers, hidden = [], []
+    for x in range(1, out.xref_length()):
+        if out.xref_get_key(x, "Type") == ("name", "/OCG"):
+            layers.append(x)
+            name = out.xref_get_key(x, "Name")[1]
+            if name.endswith(OFF_TAG):
+                hidden.append(x)
+                out.xref_set_key(x, "Name", pymupdf.get_pdf_str(name[:-len(OFF_TAG)]))
+    if layers:
         refs = lambda xs: " ".join(f"{x} 0 R" for x in xs)
         out.xref_set_key(out.pdf_catalog(), "OCProperties",
-                         f"<</OCGs [{refs(ocg_all)}] /D <</Order [{refs(ocg_all)}] /OFF [{refs(ocg_off)}]>>>>")
-        print(f"layers: {len(ocg_all)}, hidden: {len(ocg_off)}", flush=True)
-    print("compressing images...", flush=True)
-    out.rewrite_images(dpi_threshold=180, dpi_target=150, quality=78)
+                         f"<</OCGs [{refs(layers)}] /D <</Order [{refs(layers)}] /OFF [{refs(hidden)}]>>>>")
+    print(f"layers: {len(layers)}, hidden: {len(hidden)} (tagged {len(ocg_off)})", flush=True)
     OUT.mkdir(parents=True, exist_ok=True)
     dest = OUT / PDF_NAME
     out.set_metadata({"title": "ARCH 507 Generative AI: Exercises", "subject": "Winter 2026, Taubman College, University of Michigan"})
     out.save(dest, garbage=4, deflate=True, use_objstms=1)
-    print(dest, round(dest.stat().st_size / 1e6, 1), "MB", len(out), "pages")
+    print(dest, round(dest.stat().st_size / 1e6, 1), "MB", len(out), "spreads")
 
 
 def web():
     P = json.load(open(WORK / "plan.json"))
     doc = pymupdf.open(OUT / PDF_NAME)
-    pdir = OUT / "pages"; pdir.mkdir(parents=True, exist_ok=True)
+    pdir = OUT / "pages"
+    pdir.mkdir(parents=True, exist_ok=True)
+    for old in pdir.glob("*.jpg"):
+        old.unlink()
     from PIL import Image
     import io
     meta = []
     for i, pg in enumerate(doc):
-        long_edge = max(pg.rect.width, pg.rect.height)
-        pix = pg.get_pixmap(matrix=pymupdf.Matrix(1800 / long_edge, 1800 / long_edge))
+        z = 2400 / max(pg.rect.width, pg.rect.height)
+        pix = pg.get_pixmap(matrix=pymupdf.Matrix(z, z))
         im = Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB")
-        im.save(pdir / f"{i + 1:03d}.jpg", "JPEG", quality=80, optimize=True, progressive=True)
-        t = im.copy(); t.thumbnail((520, 520)); t.save(pdir / f"{i + 1:03d}_t.jpg", "JPEG", quality=78, optimize=True)
-        spec = P["pages"][i]
-        meta.append({"n": i + 1, "w": im.width, "h": im.height, "section": spec["section"], "slug": spec.get("slug"), "kind": spec["kind"]})
-    print(len(meta), "pages rendered")
+        im.save(pdir / f"{i + 1:03d}.jpg", "JPEG", quality=78, optimize=True, progressive=True)
+        t = im.copy(); t.thumbnail((640, 640)); t.save(pdir / f"{i + 1:03d}_t.jpg", "JPEG", quality=78, optimize=True)
+        sp = P["spreads"][i]
+        meta.append({"n": i + 1, "w": im.width, "h": im.height, "section": sp["section"], "slug": sp["slug"], "kind": sp["kind"]})
+    print(len(meta), "spreads rendered")
     write_json(meta)
 
 
 def write_json(meta=None):
-    """data/exercises.json for tools/build.py. Without meta, re-reads page sizes from the rendered JPEGs."""
+    """data/exercises.json for tools/build.py. Without meta, re-reads image sizes from the rendered JPEGs."""
     P = json.load(open(WORK / "plan.json"))
     if meta is None:
         from PIL import Image
         meta = []
-        for i, spec in enumerate(P["pages"]):
+        for i, sp in enumerate(P["spreads"]):
             with Image.open(OUT / "pages" / f"{i + 1:03d}.jpg") as im:
                 w, h = im.size
-            meta.append({"n": i + 1, "w": w, "h": h, "section": spec["section"], "slug": spec.get("slug"), "kind": spec["kind"]})
+            meta.append({"n": i + 1, "w": w, "h": h, "section": sp["section"], "slug": sp["slug"], "kind": sp["kind"]})
     sections = [{"key": "cover", "title": COVER[0], "question": COVER[1], "desc": COVER[2], "start": 1}] + [
         {"key": k, "num": n, "title": t, "question": q, "desc": d, "start": P["toc"][k]["start"], "entries": P["toc"][k]["entries"]}
         for k, n, t, q, d in SECTIONS]

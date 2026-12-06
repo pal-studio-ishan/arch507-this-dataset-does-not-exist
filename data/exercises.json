@@ -1,2439 +1,1767 @@
 {
  "pdf": "assets/exercises/ARCH507_Exercises.pdf",
  "pdf_mb": 86,
- "note": "Boards are reproduced as submitted. Template leftovers were corrected: placeholder names, Frank Michel’s placeholder questions and filler text.",
+ "note": "Boards are reproduced as submitted. Template leftovers were corrected: placeholder and carried-over names, Frank Michel’s placeholder questions and filler text.",
  "pages": [
   {
    "n": 1,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "cover",
    "slug": null,
    "kind": "title"
   },
   {
    "n": 2,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
    "slug": null,
    "kind": "title"
   },
   {
    "n": 3,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
    "slug": "angelica-facey",
-   "kind": "pdf"
+   "kind": "board"
   },
   {
    "n": 4,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
    "slug": "angelica-facey",
-   "kind": "pdf"
+   "kind": "board"
   },
   {
    "n": 5,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "angelica-facey",
-   "kind": "pdf"
+   "slug": "ravi-kumar",
+   "kind": "board"
   },
   {
    "n": 6,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
    "slug": "ravi-kumar",
-   "kind": "pdf"
+   "kind": "board"
   },
   {
    "n": 7,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "ravi-kumar",
-   "kind": "pdf"
+   "slug": "yewon-seo",
+   "kind": "board"
   },
   {
    "n": 8,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "ravi-kumar",
-   "kind": "pdf"
+   "slug": "yewon-seo",
+   "kind": "board"
   },
   {
    "n": 9,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "yewon-seo",
-   "kind": "pdf"
+   "slug": "frank-michel",
+   "kind": "board"
   },
   {
    "n": 10,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "yewon-seo",
-   "kind": "pdf"
+   "slug": "frank-michel",
+   "kind": "board"
   },
   {
    "n": 11,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "yewon-seo",
-   "kind": "pdf"
+   "slug": "itamar-yahav",
+   "kind": "board"
   },
   {
    "n": 12,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "frank-michel",
-   "kind": "pdf"
+   "slug": "itamar-yahav",
+   "kind": "board"
   },
   {
    "n": 13,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "frank-michel",
-   "kind": "pdf"
+   "slug": "jack-barbour",
+   "kind": "board"
   },
   {
    "n": 14,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "frank-michel",
-   "kind": "pdf"
+   "slug": "jack-barbour",
+   "kind": "board"
   },
   {
    "n": 15,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "itamar-yahav",
-   "kind": "pdf"
+   "slug": "hua-lin",
+   "kind": "board"
   },
   {
    "n": 16,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "itamar-yahav",
-   "kind": "pdf"
+   "slug": "hua-lin",
+   "kind": "board"
   },
   {
    "n": 17,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "itamar-yahav",
-   "kind": "pdf"
+   "slug": "shuyang-zhang",
+   "kind": "board"
   },
   {
    "n": 18,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "jack-barbour",
-   "kind": "pdf"
+   "slug": "shuyang-zhang",
+   "kind": "board"
   },
   {
    "n": 19,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "jack-barbour",
-   "kind": "pdf"
+   "slug": "tamer-tubishat",
+   "kind": "board"
   },
   {
    "n": 20,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "jack-barbour",
-   "kind": "pdf"
+   "slug": "tamer-tubishat",
+   "kind": "board"
   },
   {
    "n": 21,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "hua-lin",
-   "kind": "pdf"
+   "slug": "jack-smith",
+   "kind": "board"
   },
   {
    "n": 22,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "hua-lin",
-   "kind": "pdf"
+   "slug": "jack-smith",
+   "kind": "board"
   },
   {
    "n": 23,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "hua-lin",
-   "kind": "pdf"
+   "slug": "riley-montgomery",
+   "kind": "board"
   },
   {
    "n": 24,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "shuyang-zhang",
-   "kind": "pdf"
+   "slug": "riley-montgomery",
+   "kind": "board"
   },
   {
    "n": 25,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "shuyang-zhang",
-   "kind": "pdf"
+   "slug": "leo-georges",
+   "kind": "board"
   },
   {
    "n": 26,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1709,
    "section": "parti",
-   "slug": "shuyang-zhang",
-   "kind": "pdf"
+   "slug": "leo-georges",
+   "kind": "board"
   },
   {
    "n": 27,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
+   "slug": "arushi-chopra",
+   "kind": "board"
   },
   {
    "n": 28,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
+   "slug": "arushi-chopra",
+   "kind": "board"
   },
   {
    "n": 29,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
+   "slug": "michael-natinsky",
+   "kind": "board"
   },
   {
    "n": 30,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "jack-smith",
-   "kind": "pdf"
+   "slug": "michael-natinsky",
+   "kind": "board"
   },
   {
    "n": 31,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "jack-smith",
-   "kind": "pdf"
+   "slug": "emily-naumann",
+   "kind": "board"
   },
   {
    "n": 32,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "parti",
-   "slug": "jack-smith",
-   "kind": "pdf"
+   "slug": "emily-naumann",
+   "kind": "board"
   },
   {
    "n": 33,
-   "w": 1264,
-   "h": 1800,
-   "section": "parti",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "txt2img",
+   "slug": null,
+   "kind": "title"
   },
   {
    "n": 34,
-   "w": 1264,
-   "h": 1800,
-   "section": "parti",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "txt2img",
+   "slug": "jack-barbour",
+   "kind": "board"
   },
   {
    "n": 35,
-   "w": 1264,
-   "h": 1800,
-   "section": "parti",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "txt2img",
+   "slug": "jack-barbour",
+   "kind": "board"
   },
   {
    "n": 36,
-   "w": 1264,
-   "h": 1800,
-   "section": "parti",
-   "slug": "leo-georges",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "txt2img",
+   "slug": "arushi-chopra",
+   "kind": "board"
   },
   {
    "n": 37,
-   "w": 1264,
-   "h": 1800,
-   "section": "parti",
-   "slug": "leo-georges",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "txt2img",
+   "slug": "angelica-facey",
+   "kind": "board"
   },
   {
    "n": 38,
-   "w": 1264,
-   "h": 1800,
-   "section": "parti",
-   "slug": "leo-georges",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "txt2img",
+   "slug": "angelica-facey",
+   "kind": "board"
   },
   {
    "n": 39,
-   "w": 1264,
-   "h": 1800,
-   "section": "parti",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "txt2img",
+   "slug": "leo-georges",
+   "kind": "board"
   },
   {
    "n": 40,
-   "w": 1264,
-   "h": 1800,
-   "section": "parti",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "txt2img",
+   "slug": "leo-georges",
+   "kind": "board"
   },
   {
    "n": 41,
-   "w": 1264,
-   "h": 1800,
-   "section": "parti",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "txt2img",
+   "slug": "ravi-kumar",
+   "kind": "board"
   },
   {
    "n": 42,
-   "w": 1264,
-   "h": 1800,
-   "section": "parti",
-   "slug": "michael-natinsky",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "txt2img",
+   "slug": "ravi-kumar",
+   "kind": "board"
   },
   {
    "n": 43,
-   "w": 1264,
-   "h": 1800,
-   "section": "parti",
-   "slug": "michael-natinsky",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "txt2img",
+   "slug": "hua-lin",
+   "kind": "board"
   },
   {
    "n": 44,
-   "w": 1264,
-   "h": 1800,
-   "section": "parti",
-   "slug": "michael-natinsky",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "txt2img",
+   "slug": "hua-lin",
+   "kind": "board"
   },
   {
    "n": 45,
-   "w": 1264,
-   "h": 1800,
-   "section": "parti",
-   "slug": "emily-naumann",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "txt2img",
+   "slug": "frank-michel",
+   "kind": "board"
   },
   {
    "n": 46,
-   "w": 1264,
-   "h": 1800,
-   "section": "parti",
-   "slug": "emily-naumann",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "txt2img",
+   "slug": "riley-montgomery",
+   "kind": "board"
   },
   {
    "n": 47,
-   "w": 1264,
-   "h": 1800,
-   "section": "parti",
-   "slug": "emily-naumann",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "txt2img",
+   "slug": "riley-montgomery",
+   "kind": "board"
   },
   {
    "n": 48,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "txt2img",
-   "slug": null,
-   "kind": "title"
+   "slug": "michael-natinsky",
+   "kind": "board"
   },
   {
    "n": 49,
-   "w": 1800,
-   "h": 1282,
+   "w": 1339,
+   "h": 2400,
    "section": "txt2img",
-   "slug": "jack-barbour",
-   "kind": "pdf"
+   "slug": "michael-natinsky",
+   "kind": "board"
   },
   {
    "n": 50,
-   "w": 1800,
-   "h": 1282,
+   "w": 2400,
+   "h": 1751,
    "section": "txt2img",
-   "slug": "jack-barbour",
-   "kind": "pdf"
+   "slug": "emily-naumann",
+   "kind": "board"
   },
   {
    "n": 51,
-   "w": 1800,
-   "h": 1282,
+   "w": 2400,
+   "h": 1710,
    "section": "txt2img",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "emily-naumann",
+   "kind": "board"
   },
   {
    "n": 52,
-   "w": 1800,
-   "h": 1282,
+   "w": 2400,
+   "h": 1710,
    "section": "txt2img",
-   "slug": "angelica-facey",
-   "kind": "pdf"
+   "slug": "yewon-seo",
+   "kind": "board"
   },
   {
    "n": 53,
-   "w": 1800,
-   "h": 1282,
+   "w": 2400,
+   "h": 1710,
    "section": "txt2img",
-   "slug": "angelica-facey",
-   "kind": "pdf"
+   "slug": "yewon-seo",
+   "kind": "board"
   },
   {
    "n": 54,
-   "w": 1800,
-   "h": 1282,
+   "w": 2400,
+   "h": 1710,
    "section": "txt2img",
-   "slug": "leo-georges",
-   "kind": "pdf"
+   "slug": "jack-smith",
+   "kind": "board"
   },
   {
    "n": 55,
-   "w": 1800,
-   "h": 1282,
+   "w": 2400,
+   "h": 1710,
    "section": "txt2img",
-   "slug": "leo-georges",
-   "kind": "pdf"
+   "slug": "jack-smith",
+   "kind": "board"
   },
   {
    "n": 56,
-   "w": 1800,
-   "h": 1282,
+   "w": 2400,
+   "h": 1710,
    "section": "txt2img",
-   "slug": "ravi-kumar",
-   "kind": "pdf"
+   "slug": "tamer-tubishat",
+   "kind": "board"
   },
   {
    "n": 57,
-   "w": 1800,
-   "h": 1282,
+   "w": 2400,
+   "h": 1710,
    "section": "txt2img",
-   "slug": "ravi-kumar",
-   "kind": "pdf"
+   "slug": "tamer-tubishat",
+   "kind": "board"
   },
   {
    "n": 58,
-   "w": 1800,
-   "h": 1282,
+   "w": 2400,
+   "h": 1710,
    "section": "txt2img",
-   "slug": "hua-lin",
-   "kind": "pdf"
+   "slug": "itamar-yahav",
+   "kind": "board"
   },
   {
    "n": 59,
-   "w": 1800,
-   "h": 1282,
+   "w": 2400,
+   "h": 1710,
    "section": "txt2img",
-   "slug": "hua-lin",
-   "kind": "pdf"
+   "slug": "itamar-yahav",
+   "kind": "board"
   },
   {
    "n": 60,
-   "w": 1800,
-   "h": 1282,
+   "w": 2400,
+   "h": 1710,
    "section": "txt2img",
-   "slug": "frank-michel",
-   "kind": "pdf"
+   "slug": "shuyang-zhang",
+   "kind": "board"
   },
   {
    "n": 61,
-   "w": 1800,
-   "h": 1282,
+   "w": 2400,
+   "h": 1710,
    "section": "txt2img",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
+   "slug": "shuyang-zhang",
+   "kind": "board"
   },
   {
    "n": 62,
-   "w": 1800,
-   "h": 1282,
-   "section": "txt2img",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "controlnet",
+   "slug": null,
+   "kind": "title"
   },
   {
    "n": 63,
-   "w": 1800,
-   "h": 1282,
-   "section": "txt2img",
-   "slug": "michael-natinsky",
-   "kind": "img"
+   "w": 2400,
+   "h": 1710,
+   "section": "controlnet",
+   "slug": "jack-barbour",
+   "kind": "board"
   },
   {
    "n": 64,
-   "w": 1004,
-   "h": 1800,
-   "section": "txt2img",
-   "slug": "michael-natinsky",
-   "kind": "img"
+   "w": 2400,
+   "h": 1710,
+   "section": "controlnet",
+   "slug": "jack-barbour",
+   "kind": "board"
   },
   {
    "n": 65,
-   "w": 1800,
-   "h": 1314,
-   "section": "txt2img",
-   "slug": "emily-naumann",
-   "kind": "img"
+   "w": 2400,
+   "h": 1710,
+   "section": "controlnet",
+   "slug": "arushi-chopra",
+   "kind": "board"
   },
   {
    "n": 66,
-   "w": 1800,
-   "h": 1282,
-   "section": "txt2img",
-   "slug": "emily-naumann",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "controlnet",
+   "slug": "arushi-chopra",
+   "kind": "board"
   },
   {
    "n": 67,
-   "w": 1800,
-   "h": 1282,
-   "section": "txt2img",
-   "slug": "yewon-seo",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "controlnet",
+   "slug": "arushi-chopra",
+   "kind": "board"
   },
   {
    "n": 68,
-   "w": 1800,
-   "h": 1282,
-   "section": "txt2img",
-   "slug": "yewon-seo",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "controlnet",
+   "slug": "arushi-chopra",
+   "kind": "board"
   },
   {
    "n": 69,
-   "w": 1800,
-   "h": 1282,
-   "section": "txt2img",
-   "slug": "jack-smith",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "controlnet",
+   "slug": "arushi-chopra",
+   "kind": "board"
   },
   {
    "n": 70,
-   "w": 1800,
-   "h": 1282,
-   "section": "txt2img",
-   "slug": "jack-smith",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "controlnet",
+   "slug": "arushi-chopra",
+   "kind": "board"
   },
   {
    "n": 71,
-   "w": 1800,
-   "h": 1282,
-   "section": "txt2img",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "controlnet",
+   "slug": "arushi-chopra",
+   "kind": "board"
   },
   {
    "n": 72,
-   "w": 1800,
-   "h": 1282,
-   "section": "txt2img",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "controlnet",
+   "slug": "angelica-facey",
+   "kind": "board"
   },
   {
    "n": 73,
-   "w": 1800,
-   "h": 1282,
-   "section": "txt2img",
-   "slug": "itamar-yahav",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "controlnet",
+   "slug": "angelica-facey",
+   "kind": "board"
   },
   {
    "n": 74,
-   "w": 1800,
-   "h": 1282,
-   "section": "txt2img",
-   "slug": "itamar-yahav",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "controlnet",
+   "slug": "angelica-facey",
+   "kind": "board"
   },
   {
    "n": 75,
-   "w": 1800,
-   "h": 1282,
-   "section": "txt2img",
-   "slug": "shuyang-zhang",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "controlnet",
+   "slug": "angelica-facey",
+   "kind": "board"
   },
   {
    "n": 76,
-   "w": 1800,
-   "h": 1282,
-   "section": "txt2img",
-   "slug": "shuyang-zhang",
-   "kind": "pdf"
+   "w": 2400,
+   "h": 1710,
+   "section": "controlnet",
+   "slug": "leo-georges",
+   "kind": "board"
   },
   {
    "n": 77,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": null,
-   "kind": "title"
+   "slug": "leo-georges",
+   "kind": "board"
   },
   {
    "n": 78,
-   "w": 1800,
-   "h": 1282,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "jack-barbour",
-   "kind": "pdf"
+   "slug": "leo-georges",
+   "kind": "board"
   },
   {
    "n": 79,
-   "w": 1800,
-   "h": 1282,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "jack-barbour",
-   "kind": "img"
+   "slug": "leo-georges",
+   "kind": "board"
   },
   {
    "n": 80,
-   "w": 1800,
-   "h": 1282,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "ravi-kumar",
+   "kind": "board"
   },
   {
    "n": 81,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "ravi-kumar",
+   "kind": "board"
   },
   {
    "n": 82,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "hua-lin",
+   "kind": "board"
   },
   {
    "n": 83,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "hua-lin",
+   "kind": "board"
   },
   {
    "n": 84,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "hua-lin",
+   "kind": "board"
   },
   {
    "n": 85,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "hua-lin",
+   "kind": "board"
   },
   {
    "n": 86,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "frank-michel",
+   "kind": "board"
   },
   {
    "n": 87,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "frank-michel",
+   "kind": "board"
   },
   {
    "n": 88,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "frank-michel",
+   "kind": "board"
   },
   {
    "n": 89,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "frank-michel",
+   "kind": "board"
   },
   {
    "n": 90,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "riley-montgomery",
+   "kind": "board"
   },
   {
    "n": 91,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "riley-montgomery",
+   "kind": "board"
   },
   {
    "n": 92,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "riley-montgomery",
+   "kind": "board"
   },
   {
    "n": 93,
-   "w": 1800,
-   "h": 1282,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "angelica-facey",
-   "kind": "pdf"
+   "slug": "riley-montgomery",
+   "kind": "board"
   },
   {
    "n": 94,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "angelica-facey",
-   "kind": "pdf"
+   "slug": "riley-montgomery",
+   "kind": "board"
   },
   {
    "n": 95,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "angelica-facey",
-   "kind": "pdf"
+   "slug": "riley-montgomery",
+   "kind": "board"
   },
   {
    "n": 96,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "angelica-facey",
-   "kind": "pdf"
+   "slug": "michael-natinsky",
+   "kind": "board"
   },
   {
    "n": 97,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "angelica-facey",
-   "kind": "pdf"
+   "slug": "michael-natinsky",
+   "kind": "board"
   },
   {
    "n": 98,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "angelica-facey",
-   "kind": "pdf"
+   "slug": "michael-natinsky",
+   "kind": "board"
   },
   {
    "n": 99,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "angelica-facey",
-   "kind": "pdf"
+   "slug": "michael-natinsky",
+   "kind": "board"
   },
   {
    "n": 100,
-   "w": 1800,
-   "h": 1282,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "leo-georges",
-   "kind": "pdf"
+   "slug": "emily-naumann",
+   "kind": "board"
   },
   {
    "n": 101,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "leo-georges",
-   "kind": "pdf"
+   "slug": "emily-naumann",
+   "kind": "board"
   },
   {
    "n": 102,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "leo-georges",
-   "kind": "pdf"
+   "slug": "emily-naumann",
+   "kind": "board"
   },
   {
    "n": 103,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "leo-georges",
-   "kind": "pdf"
+   "slug": "yewon-seo",
+   "kind": "board"
   },
   {
    "n": 104,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "leo-georges",
-   "kind": "pdf"
+   "slug": "yewon-seo",
+   "kind": "board"
   },
   {
    "n": 105,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "leo-georges",
-   "kind": "pdf"
+   "slug": "yewon-seo",
+   "kind": "board"
   },
   {
    "n": 106,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "leo-georges",
-   "kind": "pdf"
+   "slug": "yewon-seo",
+   "kind": "board"
   },
   {
    "n": 107,
-   "w": 1800,
-   "h": 1282,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "ravi-kumar",
-   "kind": "pdf"
+   "slug": "yewon-seo",
+   "kind": "board"
   },
   {
    "n": 108,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "ravi-kumar",
-   "kind": "pdf"
+   "slug": "yewon-seo",
+   "kind": "board"
   },
   {
    "n": 109,
-   "w": 1800,
-   "h": 1282,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "hua-lin",
-   "kind": "pdf"
+   "slug": "jack-smith",
+   "kind": "board"
   },
   {
    "n": 110,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "hua-lin",
-   "kind": "pdf"
+   "slug": "jack-smith",
+   "kind": "board"
   },
   {
    "n": 111,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "hua-lin",
-   "kind": "pdf"
+   "slug": "tamer-tubishat",
+   "kind": "board"
   },
   {
    "n": 112,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "hua-lin",
-   "kind": "pdf"
+   "slug": "tamer-tubishat",
+   "kind": "board"
   },
   {
    "n": 113,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "hua-lin",
-   "kind": "pdf"
+   "slug": "tamer-tubishat",
+   "kind": "board"
   },
   {
    "n": 114,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "hua-lin",
-   "kind": "pdf"
+   "slug": "tamer-tubishat",
+   "kind": "board"
   },
   {
    "n": 115,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "hua-lin",
-   "kind": "pdf"
+   "slug": "itamar-yahav",
+   "kind": "board"
   },
   {
    "n": 116,
-   "w": 1800,
-   "h": 1282,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "frank-michel",
-   "kind": "pdf"
+   "slug": "itamar-yahav",
+   "kind": "board"
   },
   {
    "n": 117,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "frank-michel",
-   "kind": "pdf"
+   "slug": "itamar-yahav",
+   "kind": "board"
   },
   {
    "n": 118,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "frank-michel",
-   "kind": "pdf"
+   "slug": "itamar-yahav",
+   "kind": "board"
   },
   {
    "n": 119,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "frank-michel",
-   "kind": "pdf"
+   "slug": "shuyang-zhang",
+   "kind": "board"
   },
   {
    "n": 120,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "frank-michel",
-   "kind": "pdf"
+   "slug": "shuyang-zhang",
+   "kind": "board"
   },
   {
    "n": 121,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "frank-michel",
-   "kind": "pdf"
+   "slug": "shuyang-zhang",
+   "kind": "board"
   },
   {
    "n": 122,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "controlnet",
-   "slug": "frank-michel",
-   "kind": "pdf"
+   "slug": "shuyang-zhang",
+   "kind": "board"
   },
   {
    "n": 123,
-   "w": 1800,
-   "h": 1282,
-   "section": "controlnet",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
-  },
-  {
-   "n": 124,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
-  },
-  {
-   "n": 125,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
-  },
-  {
-   "n": 126,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
-  },
-  {
-   "n": 127,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
-  },
-  {
-   "n": 128,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
-  },
-  {
-   "n": 129,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
-  },
-  {
-   "n": 130,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
-  },
-  {
-   "n": 131,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
-  },
-  {
-   "n": 132,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
-  },
-  {
-   "n": 133,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
-  },
-  {
-   "n": 134,
-   "w": 1800,
-   "h": 1282,
-   "section": "controlnet",
-   "slug": "michael-natinsky",
-   "kind": "pdf"
-  },
-  {
-   "n": 135,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "michael-natinsky",
-   "kind": "pdf"
-  },
-  {
-   "n": 136,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "michael-natinsky",
-   "kind": "pdf"
-  },
-  {
-   "n": 137,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "michael-natinsky",
-   "kind": "pdf"
-  },
-  {
-   "n": 138,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "michael-natinsky",
-   "kind": "pdf"
-  },
-  {
-   "n": 139,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "michael-natinsky",
-   "kind": "pdf"
-  },
-  {
-   "n": 140,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "michael-natinsky",
-   "kind": "pdf"
-  },
-  {
-   "n": 141,
-   "w": 1800,
-   "h": 1282,
-   "section": "controlnet",
-   "slug": "emily-naumann",
-   "kind": "pdf"
-  },
-  {
-   "n": 142,
-   "w": 1800,
-   "h": 1282,
-   "section": "controlnet",
-   "slug": "emily-naumann",
-   "kind": "pdf"
-  },
-  {
-   "n": 143,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "emily-naumann",
-   "kind": "pdf"
-  },
-  {
-   "n": 144,
-   "w": 1800,
-   "h": 1282,
-   "section": "controlnet",
-   "slug": "yewon-seo",
-   "kind": "pdf"
-  },
-  {
-   "n": 145,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "yewon-seo",
-   "kind": "pdf"
-  },
-  {
-   "n": 146,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "yewon-seo",
-   "kind": "pdf"
-  },
-  {
-   "n": 147,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "yewon-seo",
-   "kind": "pdf"
-  },
-  {
-   "n": 148,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "yewon-seo",
-   "kind": "pdf"
-  },
-  {
-   "n": 149,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "yewon-seo",
-   "kind": "pdf"
-  },
-  {
-   "n": 150,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "yewon-seo",
-   "kind": "pdf"
-  },
-  {
-   "n": 151,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "yewon-seo",
-   "kind": "pdf"
-  },
-  {
-   "n": 152,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "yewon-seo",
-   "kind": "pdf"
-  },
-  {
-   "n": 153,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "yewon-seo",
-   "kind": "pdf"
-  },
-  {
-   "n": 154,
-   "w": 1800,
-   "h": 1282,
-   "section": "controlnet",
-   "slug": "jack-smith",
-   "kind": "pdf"
-  },
-  {
-   "n": 155,
-   "w": 1800,
-   "h": 1282,
-   "section": "controlnet",
-   "slug": "jack-smith",
-   "kind": "pdf"
-  },
-  {
-   "n": 156,
-   "w": 1800,
-   "h": 1282,
-   "section": "controlnet",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 157,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 158,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 159,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 160,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 161,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 162,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 163,
-   "w": 1800,
-   "h": 1282,
-   "section": "controlnet",
-   "slug": "itamar-yahav",
-   "kind": "pdf"
-  },
-  {
-   "n": 164,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "itamar-yahav",
-   "kind": "pdf"
-  },
-  {
-   "n": 165,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "itamar-yahav",
-   "kind": "pdf"
-  },
-  {
-   "n": 166,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "itamar-yahav",
-   "kind": "pdf"
-  },
-  {
-   "n": 167,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "itamar-yahav",
-   "kind": "pdf"
-  },
-  {
-   "n": 168,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "itamar-yahav",
-   "kind": "pdf"
-  },
-  {
-   "n": 169,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "itamar-yahav",
-   "kind": "pdf"
-  },
-  {
-   "n": 170,
-   "w": 1800,
-   "h": 1282,
-   "section": "controlnet",
-   "slug": "shuyang-zhang",
-   "kind": "pdf"
-  },
-  {
-   "n": 171,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "shuyang-zhang",
-   "kind": "pdf"
-  },
-  {
-   "n": 172,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "shuyang-zhang",
-   "kind": "pdf"
-  },
-  {
-   "n": 173,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "shuyang-zhang",
-   "kind": "pdf"
-  },
-  {
-   "n": 174,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "shuyang-zhang",
-   "kind": "pdf"
-  },
-  {
-   "n": 175,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "shuyang-zhang",
-   "kind": "pdf"
-  },
-  {
-   "n": 176,
-   "w": 1264,
-   "h": 1800,
-   "section": "controlnet",
-   "slug": "shuyang-zhang",
-   "kind": "pdf"
-  },
-  {
-   "n": 177,
-   "w": 1264,
-   "h": 1800,
+   "w": 2400,
+   "h": 1710,
    "section": "form",
    "slug": null,
    "kind": "title"
   },
   {
-   "n": 178,
-   "w": 1165,
-   "h": 1800,
+   "n": 124,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
    "slug": "jack-barbour",
-   "kind": "pdf"
+   "kind": "board"
+  },
+  {
+   "n": 125,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "jack-barbour",
+   "kind": "board"
+  },
+  {
+   "n": 126,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "jack-barbour",
+   "kind": "board"
+  },
+  {
+   "n": 127,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "jack-barbour",
+   "kind": "board"
+  },
+  {
+   "n": 128,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "arushi-chopra",
+   "kind": "board"
+  },
+  {
+   "n": 129,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "arushi-chopra",
+   "kind": "board"
+  },
+  {
+   "n": 130,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "arushi-chopra",
+   "kind": "board"
+  },
+  {
+   "n": 131,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "arushi-chopra",
+   "kind": "board"
+  },
+  {
+   "n": 132,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "arushi-chopra",
+   "kind": "board"
+  },
+  {
+   "n": 133,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "arushi-chopra",
+   "kind": "board"
+  },
+  {
+   "n": 134,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "arushi-chopra",
+   "kind": "board"
+  },
+  {
+   "n": 135,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "arushi-chopra",
+   "kind": "board"
+  },
+  {
+   "n": 136,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "angelica-facey",
+   "kind": "board"
+  },
+  {
+   "n": 137,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "angelica-facey",
+   "kind": "board"
+  },
+  {
+   "n": 138,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "angelica-facey",
+   "kind": "board"
+  },
+  {
+   "n": 139,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "angelica-facey",
+   "kind": "board"
+  },
+  {
+   "n": 140,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "angelica-facey",
+   "kind": "board"
+  },
+  {
+   "n": 141,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "angelica-facey",
+   "kind": "board"
+  },
+  {
+   "n": 142,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "leo-georges",
+   "kind": "board"
+  },
+  {
+   "n": 143,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "leo-georges",
+   "kind": "board"
+  },
+  {
+   "n": 144,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "leo-georges",
+   "kind": "board"
+  },
+  {
+   "n": 145,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "leo-georges",
+   "kind": "board"
+  },
+  {
+   "n": 146,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "leo-georges",
+   "kind": "board"
+  },
+  {
+   "n": 147,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "leo-georges",
+   "kind": "board"
+  },
+  {
+   "n": 148,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "ravi-kumar",
+   "kind": "board"
+  },
+  {
+   "n": 149,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "ravi-kumar",
+   "kind": "board"
+  },
+  {
+   "n": 150,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "ravi-kumar",
+   "kind": "board"
+  },
+  {
+   "n": 151,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "ravi-kumar",
+   "kind": "board"
+  },
+  {
+   "n": 152,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "ravi-kumar",
+   "kind": "board"
+  },
+  {
+   "n": 153,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "ravi-kumar",
+   "kind": "board"
+  },
+  {
+   "n": 154,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "ravi-kumar",
+   "kind": "board"
+  },
+  {
+   "n": 155,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "hua-lin",
+   "kind": "board"
+  },
+  {
+   "n": 156,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "hua-lin",
+   "kind": "board"
+  },
+  {
+   "n": 157,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "hua-lin",
+   "kind": "board"
+  },
+  {
+   "n": 158,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "hua-lin",
+   "kind": "board"
+  },
+  {
+   "n": 159,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "hua-lin",
+   "kind": "board"
+  },
+  {
+   "n": 160,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "hua-lin",
+   "kind": "board"
+  },
+  {
+   "n": 161,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "frank-michel",
+   "kind": "board"
+  },
+  {
+   "n": 162,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "frank-michel",
+   "kind": "board"
+  },
+  {
+   "n": 163,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "frank-michel",
+   "kind": "board"
+  },
+  {
+   "n": 164,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "frank-michel",
+   "kind": "board"
+  },
+  {
+   "n": 165,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "frank-michel",
+   "kind": "board"
+  },
+  {
+   "n": 166,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "riley-montgomery",
+   "kind": "board"
+  },
+  {
+   "n": 167,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "riley-montgomery",
+   "kind": "board"
+  },
+  {
+   "n": 168,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "riley-montgomery",
+   "kind": "board"
+  },
+  {
+   "n": 169,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "riley-montgomery",
+   "kind": "board"
+  },
+  {
+   "n": 170,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "riley-montgomery",
+   "kind": "board"
+  },
+  {
+   "n": 171,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "riley-montgomery",
+   "kind": "board"
+  },
+  {
+   "n": 172,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "riley-montgomery",
+   "kind": "board"
+  },
+  {
+   "n": 173,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "riley-montgomery",
+   "kind": "board"
+  },
+  {
+   "n": 174,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "riley-montgomery",
+   "kind": "board"
+  },
+  {
+   "n": 175,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "riley-montgomery",
+   "kind": "board"
+  },
+  {
+   "n": 176,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "michael-natinsky",
+   "kind": "board"
+  },
+  {
+   "n": 177,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "michael-natinsky",
+   "kind": "board"
+  },
+  {
+   "n": 178,
+   "w": 2400,
+   "h": 1855,
+   "section": "form",
+   "slug": "michael-natinsky",
+   "kind": "board"
   },
   {
    "n": 179,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "jack-barbour",
-   "kind": "pdf"
+   "slug": "michael-natinsky",
+   "kind": "board"
   },
   {
    "n": 180,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "jack-barbour",
-   "kind": "pdf"
+   "slug": "michael-natinsky",
+   "kind": "board"
   },
   {
    "n": 181,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "jack-barbour",
-   "kind": "pdf"
+   "slug": "michael-natinsky",
+   "kind": "board"
   },
   {
    "n": 182,
-   "w": 1165,
-   "h": 1800,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "emily-naumann",
+   "kind": "board"
   },
   {
    "n": 183,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "emily-naumann",
+   "kind": "board"
   },
   {
    "n": 184,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "emily-naumann",
+   "kind": "board"
   },
   {
    "n": 185,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "emily-naumann",
+   "kind": "board"
   },
   {
    "n": 186,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "emily-naumann",
+   "kind": "board"
   },
   {
    "n": 187,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "emily-naumann",
+   "kind": "board"
   },
   {
    "n": 188,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "emily-naumann",
+   "kind": "board"
   },
   {
    "n": 189,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "arushi-chopra",
-   "kind": "pdf"
+   "slug": "emily-naumann",
+   "kind": "board"
   },
   {
    "n": 190,
-   "w": 1165,
-   "h": 1800,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "angelica-facey",
-   "kind": "pdf"
+   "slug": "yewon-seo",
+   "kind": "board"
   },
   {
    "n": 191,
-   "w": 1165,
-   "h": 1800,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "angelica-facey",
-   "kind": "pdf"
+   "slug": "yewon-seo",
+   "kind": "board"
   },
   {
    "n": 192,
-   "w": 1165,
-   "h": 1800,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "angelica-facey",
-   "kind": "pdf"
+   "slug": "yewon-seo",
+   "kind": "board"
   },
   {
    "n": 193,
-   "w": 1165,
-   "h": 1800,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "angelica-facey",
-   "kind": "pdf"
+   "slug": "yewon-seo",
+   "kind": "board"
   },
   {
    "n": 194,
-   "w": 1165,
-   "h": 1800,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "angelica-facey",
-   "kind": "pdf"
+   "slug": "yewon-seo",
+   "kind": "board"
   },
   {
    "n": 195,
-   "w": 1165,
-   "h": 1800,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "angelica-facey",
-   "kind": "pdf"
+   "slug": "yewon-seo",
+   "kind": "board"
   },
   {
    "n": 196,
-   "w": 1165,
-   "h": 1800,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "angelica-facey",
-   "kind": "pdf"
+   "slug": "yewon-seo",
+   "kind": "board"
   },
   {
    "n": 197,
-   "w": 1165,
-   "h": 1800,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "angelica-facey",
-   "kind": "pdf"
+   "slug": "jack-smith",
+   "kind": "board"
   },
   {
    "n": 198,
-   "w": 1165,
-   "h": 1800,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "angelica-facey",
-   "kind": "pdf"
+   "slug": "jack-smith",
+   "kind": "board"
   },
   {
    "n": 199,
-   "w": 1165,
-   "h": 1800,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "angelica-facey",
-   "kind": "pdf"
+   "slug": "jack-smith",
+   "kind": "board"
   },
   {
    "n": 200,
-   "w": 1165,
-   "h": 1800,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "angelica-facey",
-   "kind": "pdf"
+   "slug": "jack-smith",
+   "kind": "board"
   },
   {
    "n": 201,
-   "w": 1165,
-   "h": 1800,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "leo-georges",
-   "kind": "pdf"
+   "slug": "jack-smith",
+   "kind": "board"
   },
   {
    "n": 202,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "leo-georges",
-   "kind": "pdf"
+   "slug": "jack-smith",
+   "kind": "board"
   },
   {
    "n": 203,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "leo-georges",
-   "kind": "pdf"
+   "slug": "jack-smith",
+   "kind": "board"
   },
   {
    "n": 204,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "leo-georges",
-   "kind": "pdf"
+   "slug": "jack-smith",
+   "kind": "board"
   },
   {
    "n": 205,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "leo-georges",
-   "kind": "pdf"
+   "slug": "tamer-tubishat",
+   "kind": "board"
   },
   {
    "n": 206,
-   "w": 1165,
-   "h": 1800,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "leo-georges",
-   "kind": "pdf"
+   "slug": "tamer-tubishat",
+   "kind": "board"
   },
   {
    "n": 207,
-   "w": 1165,
-   "h": 1800,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "ravi-kumar",
-   "kind": "pdf"
+   "slug": "tamer-tubishat",
+   "kind": "board"
   },
   {
    "n": 208,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "ravi-kumar",
-   "kind": "pdf"
+   "slug": "tamer-tubishat",
+   "kind": "board"
   },
   {
    "n": 209,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "ravi-kumar",
-   "kind": "pdf"
+   "slug": "tamer-tubishat",
+   "kind": "board"
   },
   {
    "n": 210,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "ravi-kumar",
-   "kind": "pdf"
+   "slug": "tamer-tubishat",
+   "kind": "board"
   },
   {
    "n": 211,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "ravi-kumar",
-   "kind": "pdf"
+   "slug": "tamer-tubishat",
+   "kind": "board"
   },
   {
    "n": 212,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "ravi-kumar",
-   "kind": "pdf"
+   "slug": "tamer-tubishat",
+   "kind": "board"
   },
   {
    "n": 213,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "ravi-kumar",
-   "kind": "pdf"
+   "slug": "itamar-yahav",
+   "kind": "board"
   },
   {
    "n": 214,
-   "w": 1165,
-   "h": 1800,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "hua-lin",
-   "kind": "pdf"
+   "slug": "itamar-yahav",
+   "kind": "board"
   },
   {
    "n": 215,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "hua-lin",
-   "kind": "pdf"
+   "slug": "itamar-yahav",
+   "kind": "board"
   },
   {
    "n": 216,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "hua-lin",
-   "kind": "pdf"
+   "slug": "shuyang-zhang",
+   "kind": "board"
   },
   {
    "n": 217,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "hua-lin",
-   "kind": "pdf"
+   "slug": "shuyang-zhang",
+   "kind": "board"
   },
   {
    "n": 218,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "hua-lin",
-   "kind": "pdf"
+   "slug": "shuyang-zhang",
+   "kind": "board"
   },
   {
    "n": 219,
-   "w": 1800,
-   "h": 1391,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
-   "slug": "hua-lin",
-   "kind": "pdf"
+   "slug": "shuyang-zhang",
+   "kind": "board"
   },
   {
    "n": 220,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "frank-michel",
-   "kind": "pdf"
-  },
-  {
-   "n": 221,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "frank-michel",
-   "kind": "pdf"
-  },
-  {
-   "n": 222,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "frank-michel",
-   "kind": "pdf"
-  },
-  {
-   "n": 223,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "frank-michel",
-   "kind": "pdf"
-  },
-  {
-   "n": 224,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "frank-michel",
-   "kind": "pdf"
-  },
-  {
-   "n": 225,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "frank-michel",
-   "kind": "pdf"
-  },
-  {
-   "n": 226,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "frank-michel",
-   "kind": "pdf"
-  },
-  {
-   "n": 227,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "frank-michel",
-   "kind": "pdf"
-  },
-  {
-   "n": 228,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "frank-michel",
-   "kind": "pdf"
-  },
-  {
-   "n": 229,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
-  },
-  {
-   "n": 230,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
-  },
-  {
-   "n": 231,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
-  },
-  {
-   "n": 232,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
-  },
-  {
-   "n": 233,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
-  },
-  {
-   "n": 234,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
-  },
-  {
-   "n": 235,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
-  },
-  {
-   "n": 236,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
-  },
-  {
-   "n": 237,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
-  },
-  {
-   "n": 238,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "riley-montgomery",
-   "kind": "pdf"
-  },
-  {
-   "n": 239,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "michael-natinsky",
-   "kind": "pdf"
-  },
-  {
-   "n": 240,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "michael-natinsky",
-   "kind": "pdf"
-  },
-  {
-   "n": 241,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "michael-natinsky",
-   "kind": "pdf"
-  },
-  {
-   "n": 242,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "michael-natinsky",
-   "kind": "pdf"
-  },
-  {
-   "n": 243,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "michael-natinsky",
-   "kind": "pdf"
-  },
-  {
-   "n": 244,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "michael-natinsky",
-   "kind": "pdf"
-  },
-  {
-   "n": 245,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "emily-naumann",
-   "kind": "pdf"
-  },
-  {
-   "n": 246,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "emily-naumann",
-   "kind": "pdf"
-  },
-  {
-   "n": 247,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "emily-naumann",
-   "kind": "pdf"
-  },
-  {
-   "n": 248,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "emily-naumann",
-   "kind": "pdf"
-  },
-  {
-   "n": 249,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "emily-naumann",
-   "kind": "pdf"
-  },
-  {
-   "n": 250,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "emily-naumann",
-   "kind": "pdf"
-  },
-  {
-   "n": 251,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "emily-naumann",
-   "kind": "pdf"
-  },
-  {
-   "n": 252,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "emily-naumann",
-   "kind": "pdf"
-  },
-  {
-   "n": 253,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "emily-naumann",
-   "kind": "pdf"
-  },
-  {
-   "n": 254,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "emily-naumann",
-   "kind": "pdf"
-  },
-  {
-   "n": 255,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "emily-naumann",
-   "kind": "pdf"
-  },
-  {
-   "n": 256,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "emily-naumann",
-   "kind": "pdf"
-  },
-  {
-   "n": 257,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "emily-naumann",
-   "kind": "pdf"
-  },
-  {
-   "n": 258,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "emily-naumann",
-   "kind": "pdf"
-  },
-  {
-   "n": 259,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "yewon-seo",
-   "kind": "pdf"
-  },
-  {
-   "n": 260,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "yewon-seo",
-   "kind": "pdf"
-  },
-  {
-   "n": 261,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "yewon-seo",
-   "kind": "pdf"
-  },
-  {
-   "n": 262,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "yewon-seo",
-   "kind": "pdf"
-  },
-  {
-   "n": 263,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "yewon-seo",
-   "kind": "pdf"
-  },
-  {
-   "n": 264,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "yewon-seo",
-   "kind": "pdf"
-  },
-  {
-   "n": 265,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "yewon-seo",
-   "kind": "pdf"
-  },
-  {
-   "n": 266,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "jack-smith",
-   "kind": "pdf"
-  },
-  {
-   "n": 267,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "jack-smith",
-   "kind": "pdf"
-  },
-  {
-   "n": 268,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "jack-smith",
-   "kind": "pdf"
-  },
-  {
-   "n": 269,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "jack-smith",
-   "kind": "pdf"
-  },
-  {
-   "n": 270,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "jack-smith",
-   "kind": "pdf"
-  },
-  {
-   "n": 271,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "jack-smith",
-   "kind": "pdf"
-  },
-  {
-   "n": 272,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "jack-smith",
-   "kind": "pdf"
-  },
-  {
-   "n": 273,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "jack-smith",
-   "kind": "pdf"
-  },
-  {
-   "n": 274,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "jack-smith",
-   "kind": "pdf"
-  },
-  {
-   "n": 275,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "jack-smith",
-   "kind": "pdf"
-  },
-  {
-   "n": 276,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "jack-smith",
-   "kind": "pdf"
-  },
-  {
-   "n": 277,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "jack-smith",
-   "kind": "pdf"
-  },
-  {
-   "n": 278,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "jack-smith",
-   "kind": "pdf"
-  },
-  {
-   "n": 279,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "jack-smith",
-   "kind": "pdf"
-  },
-  {
-   "n": 280,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "jack-smith",
-   "kind": "pdf"
-  },
-  {
-   "n": 281,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 282,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 283,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 284,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 285,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 286,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 287,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 288,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 289,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 290,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 291,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 292,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 293,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 294,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 295,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "tamer-tubishat",
-   "kind": "pdf"
-  },
-  {
-   "n": 296,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "itamar-yahav",
-   "kind": "pdf"
-  },
-  {
-   "n": 297,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "itamar-yahav",
-   "kind": "pdf"
-  },
-  {
-   "n": 298,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "itamar-yahav",
-   "kind": "pdf"
-  },
-  {
-   "n": 299,
-   "w": 1165,
-   "h": 1800,
-   "section": "form",
-   "slug": "itamar-yahav",
-   "kind": "pdf"
-  },
-  {
-   "n": 300,
-   "w": 1165,
-   "h": 1800,
+   "w": 2400,
+   "h": 1855,
    "section": "form",
    "slug": "shuyang-zhang",
-   "kind": "pdf"
-  },
-  {
-   "n": 301,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "shuyang-zhang",
-   "kind": "pdf"
-  },
-  {
-   "n": 302,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "shuyang-zhang",
-   "kind": "pdf"
-  },
-  {
-   "n": 303,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "shuyang-zhang",
-   "kind": "pdf"
-  },
-  {
-   "n": 304,
-   "w": 1800,
-   "h": 1391,
-   "section": "form",
-   "slug": "shuyang-zhang",
-   "kind": "pdf"
+   "kind": "board"
   }
  ],
  "sections": [
@@ -2462,85 +1790,85 @@
      "slug": "ravi-kumar",
      "name": "Ravi Kumar",
      "term": "Normalization",
-     "page": 6
+     "page": 5
     },
     {
      "slug": "yewon-seo",
      "name": "Yewon Seo",
      "term": "Tokens",
-     "page": 9
+     "page": 7
     },
     {
      "slug": "frank-michel",
      "name": "Frank Michel",
      "term": "Vectors",
-     "page": 12
+     "page": 9
     },
     {
      "slug": "itamar-yahav",
      "name": "Itamar Yahav",
      "term": "Word Embeddings",
-     "page": 15
+     "page": 11
     },
     {
      "slug": "jack-barbour",
      "name": "Jack Barbour",
      "term": "Neural Network",
-     "page": 18
+     "page": 13
     },
     {
      "slug": "hua-lin",
      "name": "Hua Lin (Dylan)",
      "term": "Convolution",
-     "page": 21
+     "page": 15
     },
     {
      "slug": "shuyang-zhang",
      "name": "Shuyang Zhang",
      "term": "Attention",
-     "page": 24
+     "page": 17
     },
     {
      "slug": "tamer-tubishat",
      "name": "Tamer Tubishat",
      "term": "Diffusion",
-     "page": 27
+     "page": 19
     },
     {
      "slug": "jack-smith",
      "name": "Jack Smith",
      "term": "LoRA",
-     "page": 30
+     "page": 21
     },
     {
      "slug": "riley-montgomery",
      "name": "Riley Montgomery",
      "term": "Hallucination",
-     "page": 33
+     "page": 23
     },
     {
      "slug": "leo-georges",
      "name": "Leo Georges",
      "term": "Alignment",
-     "page": 36
+     "page": 25
     },
     {
      "slug": "arushi-chopra",
      "name": "Arushi Chopra",
      "term": "Narrow AI",
-     "page": 39
+     "page": 27
     },
     {
      "slug": "michael-natinsky",
      "name": "Michael Natinsky",
      "term": "AGI",
-     "page": 42
+     "page": 29
     },
     {
      "slug": "emily-naumann",
      "name": "Emily Naumann",
      "term": "Turing Test",
-     "page": 45
+     "page": 31
     }
    ]
   },
@@ -2550,97 +1878,97 @@
    "title": "TXT2IMG",
    "question": "What changes when one variable changes?",
    "desc": "With a fixed seed and a base prompt, students changed only two things: a setting such as steps or CFG, or a single word. As a grid, the images show what responds, what resists and where the model stops listening. The task was to judge how the system behaves, not which image is best.",
-   "start": 48,
+   "start": 33,
    "entries": [
     {
      "slug": "jack-barbour",
      "name": "Jack Barbour",
      "term": null,
-     "page": 49
+     "page": 34
     },
     {
      "slug": "arushi-chopra",
      "name": "Arushi Chopra",
      "term": null,
-     "page": 51
+     "page": 36
     },
     {
      "slug": "angelica-facey",
      "name": "Angelica Facey",
      "term": null,
-     "page": 52
+     "page": 37
     },
     {
      "slug": "leo-georges",
      "name": "Leo Georges",
      "term": null,
-     "page": 54
+     "page": 39
     },
     {
      "slug": "ravi-kumar",
      "name": "Ravi Kumar",
      "term": null,
-     "page": 56
+     "page": 41
     },
     {
      "slug": "hua-lin",
      "name": "Hua Lin (Dylan)",
      "term": null,
-     "page": 58
+     "page": 43
     },
     {
      "slug": "frank-michel",
      "name": "Frank Michel",
      "term": null,
-     "page": 60
+     "page": 45
     },
     {
      "slug": "riley-montgomery",
      "name": "Riley Montgomery",
      "term": null,
-     "page": 61
+     "page": 46
     },
     {
      "slug": "michael-natinsky",
      "name": "Michael Natinsky",
      "term": null,
-     "page": 63
+     "page": 48
     },
     {
      "slug": "emily-naumann",
      "name": "Emily Naumann",
      "term": null,
-     "page": 65
+     "page": 50
     },
     {
      "slug": "yewon-seo",
      "name": "Yewon Seo",
      "term": null,
-     "page": 67
+     "page": 52
     },
     {
      "slug": "jack-smith",
      "name": "Jack Smith",
      "term": null,
-     "page": 69
+     "page": 54
     },
     {
      "slug": "tamer-tubishat",
      "name": "Tamer Tubishat",
      "term": null,
-     "page": 71
+     "page": 56
     },
     {
      "slug": "itamar-yahav",
      "name": "Itamar Yahav",
      "term": null,
-     "page": 73
+     "page": 58
     },
     {
      "slug": "shuyang-zhang",
      "name": "Shuyang Zhang",
      "term": null,
-     "page": 75
+     "page": 60
     }
    ]
   },
@@ -2650,97 +1978,97 @@
    "title": "ControlNet",
    "question": "How much of a drawing survives translation?",
    "desc": "ControlNet imposes the structure of an input, a model, sketch, render or photograph, on what the model makes. Students tested six ControlNet types at three strengths on one image, then each kept one, researched what it extracts and ignores, and redesigned the input as a drawing for machine perception.",
-   "start": 77,
+   "start": 62,
    "entries": [
     {
      "slug": "jack-barbour",
      "name": "Jack Barbour",
      "term": null,
-     "page": 78
+     "page": 63
     },
     {
      "slug": "arushi-chopra",
      "name": "Arushi Chopra",
      "term": null,
-     "page": 80
+     "page": 65
     },
     {
      "slug": "angelica-facey",
      "name": "Angelica Facey",
      "term": null,
-     "page": 93
+     "page": 72
     },
     {
      "slug": "leo-georges",
      "name": "Leo Georges",
      "term": null,
-     "page": 100
+     "page": 76
     },
     {
      "slug": "ravi-kumar",
      "name": "Ravi Kumar",
      "term": null,
-     "page": 107
+     "page": 80
     },
     {
      "slug": "hua-lin",
      "name": "Hua Lin (Dylan)",
      "term": null,
-     "page": 109
+     "page": 82
     },
     {
      "slug": "frank-michel",
      "name": "Frank Michel",
      "term": null,
-     "page": 116
+     "page": 86
     },
     {
      "slug": "riley-montgomery",
      "name": "Riley Montgomery",
      "term": null,
-     "page": 123
+     "page": 90
     },
     {
      "slug": "michael-natinsky",
      "name": "Michael Natinsky",
      "term": null,
-     "page": 134
+     "page": 96
     },
     {
      "slug": "emily-naumann",
      "name": "Emily Naumann",
      "term": null,
-     "page": 141
+     "page": 100
     },
     {
      "slug": "yewon-seo",
      "name": "Yewon Seo",
      "term": null,
-     "page": 144
+     "page": 103
     },
     {
      "slug": "jack-smith",
      "name": "Jack Smith",
      "term": null,
-     "page": 154
+     "page": 109
     },
     {
      "slug": "tamer-tubishat",
      "name": "Tamer Tubishat",
      "term": null,
-     "page": 156
+     "page": 111
     },
     {
      "slug": "itamar-yahav",
      "name": "Itamar Yahav",
      "term": null,
-     "page": 163
+     "page": 115
     },
     {
      "slug": "shuyang-zhang",
      "name": "Shuyang Zhang",
      "term": null,
-     "page": 170
+     "page": 119
     }
    ]
   },
@@ -2750,97 +2078,97 @@
    "title": "Form Transfer",
    "question": "Can a painting’s composition become architecture?",
    "desc": "Students chose a modernist artist whose work rests on simple forms and strong composition, and carried that logic, not its surface style, into architecture. Working in one mode, plan, section, elevation or perspective, they refined a scenography prompt until the model behaved like a disciplinary drawing tool.",
-   "start": 177,
+   "start": 123,
    "entries": [
     {
      "slug": "jack-barbour",
      "name": "Jack Barbour",
      "term": null,
-     "page": 178
+     "page": 124
     },
     {
      "slug": "arushi-chopra",
      "name": "Arushi Chopra",
      "term": null,
-     "page": 182
+     "page": 128
     },
     {
      "slug": "angelica-facey",
      "name": "Angelica Facey",
      "term": null,
-     "page": 190
+     "page": 136
     },
     {
      "slug": "leo-georges",
      "name": "Leo Georges",
      "term": null,
-     "page": 201
+     "page": 142
     },
     {
      "slug": "ravi-kumar",
      "name": "Ravi Kumar",
      "term": null,
-     "page": 207
+     "page": 148
     },
     {
      "slug": "hua-lin",
      "name": "Hua Lin (Dylan)",
      "term": null,
-     "page": 214
+     "page": 155
     },
     {
      "slug": "frank-michel",
      "name": "Frank Michel",
      "term": null,
-     "page": 220
+     "page": 161
     },
     {
      "slug": "riley-montgomery",
      "name": "Riley Montgomery",
      "term": null,
-     "page": 229
+     "page": 166
     },
     {
      "slug": "michael-natinsky",
      "name": "Michael Natinsky",
      "term": null,
-     "page": 239
+     "page": 176
     },
     {
      "slug": "emily-naumann",
      "name": "Emily Naumann",
      "term": null,
-     "page": 245
+     "page": 182
     },
     {
      "slug": "yewon-seo",
      "name": "Yewon Seo",
      "term": null,
-     "page": 259
+     "page": 190
     },
     {
      "slug": "jack-smith",
      "name": "Jack Smith",
      "term": null,
-     "page": 266
+     "page": 197
     },
     {
      "slug": "tamer-tubishat",
      "name": "Tamer Tubishat",
      "term": null,
-     "page": 281
+     "page": 205
     },
     {
      "slug": "itamar-yahav",
      "name": "Itamar Yahav",
      "term": null,
-     "page": 296
+     "page": 213
     },
     {
      "slug": "shuyang-zhang",
      "name": "Shuyang Zhang",
      "term": null,
-     "page": 300
+     "page": 216
     }
    ]
   }
