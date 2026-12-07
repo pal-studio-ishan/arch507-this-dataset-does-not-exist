@@ -139,28 +139,32 @@ FRANK_Q = {
 WRONG_NAME = {"FrankMichel_GENAI 3.pdf": "ITAMAR YAHAV"}
 
 # Form Transfer: the paintings each student worked from, as named on their own boards.
-# (image xref in their Form Transfer PDF, artist, title). None where the boards don't say.
+# (image xref in their Form Transfer PDF, artist, title). Where a board left the artist or
+# title out, it was identified by reverse image search and checked against the museum record
+# (2026-12-07): Barbour, Kumar, Lin, Naumann, Tubishat (his board also captions a Kelly
+# print, but the image is Bolotowsky), Yahav, Zhang.
 ART = {
-    "jack-barbour": [(3, "Mark Rothko", None)],
+    "jack-barbour": [(3, "Mark Rothko", "Untitled, 1952")],
     "arushi-chopra": [(254, "Agnes Martin", "Untitled, 1960"), (253, "Agnes Martin", "Eye Detail, 1998"), (252, "Agnes Martin", "Untitled, 1974")],
     "angelica-facey": [(67, "Bruno Munari", "Negativo - positivo, 1996")],
     "leo-georges": [(26, "Kazimir Malevich", "Morning in the Village After Snowstorm"), (25, "Kazimir Malevich", "Untitled"),
                     (24, "Kazimir Malevich", "Suprematist Composition")],
-    "ravi-kumar": [(65, None, None), (84, None, None), (90, None, None), (38, None, None)],
-    "hua-lin": [(7289, "Ellsworth Kelly", None), (7290, "Ellsworth Kelly", None)],
+    "ravi-kumar": [(65, "László Moholy-Nagy", "Architecture (Eccentric Construction), ca. 1921"), (84, "László Moholy-Nagy", "K XVII, 1923"),
+                   (90, "László Moholy-Nagy", "Z VIII, 1924"), (38, "László Moholy-Nagy", "Z IX, 1924")],
+    "hua-lin": [(7289, "Ellsworth Kelly", "Colors for a Large Wall, 1951"), (7290, "Ellsworth Kelly", "La Combe III, 1951")],
     "frank-michel": [(86, "Sol LeWitt", "Untitled, 1983"), (88, "Sol LeWitt", "Untitled, 1982"), (87, "Sol LeWitt", "Incomplete Open Cube No. 5-6, 1974")],
     "riley-montgomery": [(751, "George Miller", "Modern Art Geometric Colorful Canvas Urban Landscape Contemporary Artwork"),
                          (766, "George Miller", "Waterlily Pond"),
                          (768, "George Miller", "Abstract Painting, Oil Painting, Original Painting, Living Room Art")],
     "michael-natinsky": [(62, "El Lissitzky", "Proun 30 T, 1920")],
-    "emily-naumann": [(9, None, None)],
+    "emily-naumann": [(9, "Josef Albers", "Variant/Adobe: Settled, 1954")],
     "yewon-seo": [(107, "Andy Warhol", "Leonardo da Vinci, The Annunciation 1473, from the series Details of Renaissance Paintings, 1984")],
     "jack-smith": [(337, "Josef Albers", "Formulation: Articulation, 1972"), (338, "Anni Albers", "Rug Design for Child’s Room, 1928"),
                    (339, "Anni Albers", "Nylon Rug, 1959"), (340, "Anni Albers", "Rug Design for Child’s Room, 1928"),
                    (341, "Josef Albers", "Circle, 1933")],
-    "tamer-tubishat": [(5, "Ilya Bolotowsky", None)],
-    "itamar-yahav": [(156, "Donald Judd", None)],
-    "shuyang-zhang": [(20, None, None)],
+    "tamer-tubishat": [(5, "Ilya Bolotowsky", "Blue Rectangles, 1953")],
+    "itamar-yahav": [(156, "Donald Judd", "Untitled (Stack), 1967")],
+    "shuyang-zhang": [(20, "Agnes Martin", "Mid Winter, ca. 1954")],
 }
 
 SECTIONS = [
